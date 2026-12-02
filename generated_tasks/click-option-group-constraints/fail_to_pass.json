@@ -1,0 +1,10 @@
+[
+  "test_required_group_requires_explicit_member_even_with_default",
+  "test_required_group_accepts_environment_value",
+  "test_required_group_accepts_prompt_value",
+  "test_required_group_counts_explicit_false_flag",
+  "test_mutually_exclusive_group_rejects_multiple_members",
+  "test_required_mutually_exclusive_group_requires_exactly_one",
+  "test_option_groups_do_not_add_help_headings",
+  "test_option_group_rejects_invalid_definitions"
+]

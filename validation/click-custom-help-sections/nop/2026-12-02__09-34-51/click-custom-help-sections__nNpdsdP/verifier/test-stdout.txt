@@ -1,0 +1,157 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 6 items
+
+../tests/test_outputs.py FFFF..                                          [100%]
+
+=================================== FAILURES ===================================
+____ test_command_help_sections_render_in_order_after_options_before_epilog ____
+
+runner = <click.testing.CliRunner object at 0x747771bbc680>
+
+    def test_command_help_sections_render_in_order_after_options_before_epilog(runner):
+>       command = click.Command(
+            "cli",
+            params=[
+                click.Option(["--verbose"], is_flag=True, help="Verbose output.")
+            ],
+            help_sections=[
+                (
+                    "Examples",
+                    "This custom description is long enough to wrap at the selected "
+                    "terminal width.",
+                ),
+                ("Notes", "The second custom section."),
+            ],
+            epilog="Epilog text.",
+        )
+E       TypeError: Command.__init__() got an unexpected keyword argument 'help_sections'
+
+/tests/test_outputs.py:13: TypeError
+_________________ test_command_decorator_accepts_help_sections _________________
+
+runner = <click.testing.CliRunner object at 0x747771be6e10>
+
+    def test_command_decorator_accepts_help_sections(runner):
+>       @click.command(
+            help_sections=[("Usage examples", "Run cli --value hello.")],
+            epilog="End note.",
+        )
+
+/tests/test_outputs.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function test_command_decorator_accepts_help_sections.<locals>.cli at 0x7477718cf420>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'help_sections'
+
+src/click/decorators.py:244: TypeError
+_________ test_group_help_sections_render_after_commands_before_epilog _________
+
+runner = <click.testing.CliRunner object at 0x747771ba3ce0>
+
+    def test_group_help_sections_render_after_commands_before_epilog(runner):
+>       @click.group(
+            help_sections=[("Group notes", "Choose a command from the list above.")],
+            epilog="Group epilog.",
+        )
+
+/tests/test_outputs.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:244: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x747771ba1ee0>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function test_group_help_sections_render_after_commands_before_epilog.<locals>.cli at 0x7477718cf4c0>, 'epilog': 'Group epilog.', 'help': None, 'help_sections': [('Group notes', 'Choose a command from the list above.')], ...}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'help_sections'
+
+src/click/core.py:1766: TypeError
+___________________ test_help_sections_reject_invalid_values ___________________
+
+    def test_help_sections_reject_invalid_values():
+        with pytest.raises(TypeError, match="help_sections"):
+            click.Command("cli", help_sections="not a sequence of pairs")
+    
+        with pytest.raises(TypeError, match=r"help_sections\[0\]"):
+>           click.Command("cli", help_sections=[("Only one value",)])
+E           TypeError: Command.__init__() got an unexpected keyword argument 'help_sections'
+
+/tests/test_outputs.py:84: TypeError
+
+During handling of the above exception, another exception occurred:
+
+    def test_help_sections_reject_invalid_values():
+        with pytest.raises(TypeError, match="help_sections"):
+            click.Command("cli", help_sections="not a sequence of pairs")
+    
+>       with pytest.raises(TypeError, match=r"help_sections\[0\]"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'help_sections\\[0\\]'
+E        Input: "Command.__init__() got an unexpected keyword argument 'help_sections'"
+
+/tests/test_outputs.py:83: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_help_output_without_custom_sections_is_unchanged
+PASSED ../tests/test_outputs.py::test_options_and_command_invocation_are_unchanged
+FAILED ../tests/test_outputs.py::test_command_help_sections_render_in_order_after_options_before_epilog
+FAILED ../tests/test_outputs.py::test_command_decorator_accepts_help_sections
+FAILED ../tests/test_outputs.py::test_group_help_sections_render_after_commands_before_epilog
+FAILED ../tests/test_outputs.py::test_help_sections_reject_invalid_values - A...
+========================= 4 failed, 2 passed in 0.20s ==========================

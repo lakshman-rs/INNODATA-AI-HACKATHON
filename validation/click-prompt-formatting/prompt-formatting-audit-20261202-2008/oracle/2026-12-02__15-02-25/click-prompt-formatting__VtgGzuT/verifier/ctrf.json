@@ -1,0 +1,85 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 7,
+            "passed": 7,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796224202.4430463,
+            "stop": 1796224202.4949286
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_custom_formatter_changes_choice_and_default_prompt",
+                "status": "passed",
+                "duration": 0.0005697109991160687,
+                "start": 1796224202.4905925,
+                "stop": 1796224202.4913337,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_custom_formatter_is_applied_to_confirmation",
+                "status": "passed",
+                "duration": 0.00034764799784170464,
+                "start": 1796224202.4914834,
+                "stop": 1796224202.4919252,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_hidden_input_preserves_masking_with_formatter",
+                "status": "passed",
+                "duration": 0.00037645799602614716,
+                "start": 1796224202.492034,
+                "stop": 1796224202.4924943,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_formatter_validation",
+                "status": "passed",
+                "duration": 0.00019905199587810785,
+                "start": 1796224202.49261,
+                "stop": 1796224202.4928877,
+                "file_path": "test_outputs.py",
+                "tags": [
+                    "parametrize::formatter::[None, 'not callable']"
+                ]
+            },
+            {
+                "name": "test_outputs.py::test_formatter_must_return_string",
+                "status": "passed",
+                "duration": 0.00027077299819211476,
+                "start": 1796224202.4934144,
+                "stop": 1796224202.4937556,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_default_output_without_formatter",
+                "status": "passed",
+                "duration": 0.0002292319986736402,
+                "start": 1796224202.4938505,
+                "stop": 1796224202.4941547,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_validation_retry_and_custom_formatter",
+                "status": "passed",
+                "duration": 0.0004800489987246692,
+                "start": 1796224202.4942584,
+                "stop": 1796224202.4948263,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

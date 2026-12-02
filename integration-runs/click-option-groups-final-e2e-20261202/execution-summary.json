@@ -1,0 +1,145 @@
+{
+  "workflow": "all",
+  "status": "failed",
+  "dry_run": false,
+  "started_at": "2026-12-02T16:43:09.707336+00:00",
+  "completed_at": "2026-12-02T16:55:26.899153+00:00",
+  "duration_seconds": 737.192,
+  "specification_path": "../../task-generation/config/click-option-groups.json",
+  "output_directory": ".",
+  "task": {
+    "id": "click-option-groups",
+    "name": "Native Option Groups"
+  },
+  "baseline_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "harbor_version": "0.25.0",
+  "task_package_path": "task-package",
+  "nop_result": {
+    "agent": "nop",
+    "status": "passed",
+    "reward": 0.0,
+    "counts": {
+      "expected_feature": 4,
+      "expected_regression": 1,
+      "ctrf_tests": 5,
+      "ctrf_passed": 1,
+      "ctrf_failed": 4,
+      "ctrf_skipped": 0,
+      "observed_passed": 1,
+      "observed_failed": 4,
+      "observed_skipped": 0
+    },
+    "test_results": {
+      "test_outputs.py::test_named_option_groups_combine_in_parameter_order": "failed",
+      "test_outputs.py::test_option_decorator_accepts_help_group": "failed",
+      "test_outputs.py::test_hidden_group_options_are_not_displayed_or_left_as_empty_headings": "failed",
+      "test_outputs.py::test_help_group_validation": "failed",
+      "test_outputs.py::test_ungrouped_help_output_is_unchanged": "passed"
+    },
+    "exception_count": 0,
+    "artifact_paths": {
+      "job_result": "harbor/nop/2026-12-02__16-46-31/result.json",
+      "trial_result": "harbor/nop/2026-12-02__16-46-31/task-package__boVp497/result.json",
+      "ctrf": "harbor/nop/2026-12-02__16-46-31/task-package__boVp497/verifier/ctrf.json",
+      "test_stdout": "harbor/nop/2026-12-02__16-46-31/task-package__boVp497/verifier/test-stdout.txt"
+    },
+    "errors": [],
+    "warnings": [],
+    "process": {
+      "status": "completed",
+      "return_code": 0,
+      "stdout": "harbor/nop.stdout.log",
+      "stderr": "harbor/nop.stderr.log",
+      "command": "harbor/nop.command.json"
+    }
+  },
+  "oracle_result": {
+    "agent": "oracle",
+    "status": "incomplete",
+    "reward": null,
+    "counts": {
+      "expected_feature": 4,
+      "expected_regression": 1,
+      "ctrf_tests": 0,
+      "ctrf_passed": 0,
+      "ctrf_failed": 0,
+      "ctrf_skipped": 0,
+      "observed_passed": 0,
+      "observed_failed": 0,
+      "observed_skipped": 0
+    },
+    "test_results": {},
+    "exception_count": null,
+    "artifact_paths": {
+      "result_json": [
+        "harbor/oracle/2026-12-02__16-51-12/result.json",
+        "harbor/oracle/2026-12-02__16-51-12/task-package__wPAL2D9/result.json"
+      ]
+    },
+    "errors": [
+      "Expected one Harbor trial result.json; found 0."
+    ],
+    "warnings": [],
+    "process": {
+      "status": "completed",
+      "return_code": 0,
+      "stdout": "harbor/oracle.stdout.log",
+      "stderr": "harbor/oracle.stderr.log",
+      "command": "harbor/oracle.command.json"
+    }
+  },
+  "stages": {
+    "analyze": {
+      "status": "passed",
+      "started_at": "2026-12-02T16:43:09.707534+00:00",
+      "completed_at": "2026-12-02T16:43:23.309556+00:00",
+      "duration_seconds": 13.602,
+      "summary": {
+        "source_file_count": 18,
+        "python_module_count": 17,
+        "class_count": 84,
+        "function_count": 574,
+        "test_file_count": 43,
+        "pytest_test_node_id_count": 2653
+      },
+      "warnings": [],
+      "report_path": "analysis-report.json"
+    },
+    "generate": {
+      "status": "passed",
+      "started_at": "2026-12-02T16:43:23.309727+00:00",
+      "completed_at": "2026-12-02T16:45:53.103425+00:00",
+      "duration_seconds": 149.794,
+      "package_path": "task-package",
+      "file_count": 548,
+      "dry_run": false,
+      "output_directory_exists": false
+    },
+    "validate": {
+      "status": "failed",
+      "started_at": "2026-12-02T16:45:53.103523+00:00",
+      "completed_at": "2026-12-02T16:55:26.899079+00:00",
+      "duration_seconds": 573.796,
+      "summary": "failed",
+      "run_path": "validation/click-option-groups__20261202T164557Z__08a0e13a",
+      "errors": [
+        "Harbor oracle: Expected one Harbor trial result.json; found 0."
+      ],
+      "warnings": [],
+      "error": "Harbor oracle: Expected one Harbor trial result.json; found 0."
+    }
+  },
+  "artifact_paths": {
+    "task_package": "task-package",
+    "analysis_report": "analysis-report.json",
+    "validation_run": "validation/click-option-groups__20261202T164557Z__08a0e13a",
+    "validation_report_json": "validation/click-option-groups__20261202T164557Z__08a0e13a/validation-report.json",
+    "validation_report_markdown": "validation/click-option-groups__20261202T164557Z__08a0e13a/REPORT.md",
+    "execution_summary_json": "execution-summary.json",
+    "execution_summary_markdown": "EXECUTION_SUMMARY.md"
+  },
+  "errors": [
+    "Harbor oracle: Expected one Harbor trial result.json; found 0."
+  ],
+  "warnings": []
+}

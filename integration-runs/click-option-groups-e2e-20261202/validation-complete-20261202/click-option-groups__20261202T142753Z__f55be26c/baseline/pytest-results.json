@@ -1,0 +1,26 @@
+{
+  "exit_status": 1,
+  "tests": [
+    {
+      "node_id": "test_outputs.py::test_named_option_groups_combine_in_parameter_order",
+      "status": "failed"
+    },
+    {
+      "node_id": "test_outputs.py::test_option_decorator_accepts_help_group",
+      "status": "failed"
+    },
+    {
+      "node_id": "test_outputs.py::test_hidden_group_options_are_not_displayed_or_left_as_empty_headings",
+      "status": "failed"
+    },
+    {
+      "node_id": "test_outputs.py::test_help_group_validation",
+      "status": "failed"
+    },
+    {
+      "node_id": "test_outputs.py::test_ungrouped_help_output_is_unchanged",
+      "status": "passed"
+    }
+  ],
+  "collection_errors": []
+}

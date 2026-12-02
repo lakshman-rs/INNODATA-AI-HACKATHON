@@ -1,0 +1,265 @@
+diff --git a/docs/commands.md b/docs/commands.md
+index ba064f5..97a7cec 100644
+--- a/docs/commands.md
++++ b/docs/commands.md
+@@ -465,3 +465,48 @@ know:
+ - When a Click script is invoked as command line application (through
+   {meth}`Command.main`) the return value is ignored unless the
+   `standalone_mode` is disabled in which case it's bubbled through.
++
++## Command Lifecycle Hooks
++
++Commands and groups can register reusable hooks when they are constructed or
++decorated. Each hook receives the active context, and after hooks also receive
++the command's result.
++
++```python
++import click
++
++def before(ctx):
++    click.echo(f"Starting {ctx.command.name}")
++
++def after(ctx, result):
++    click.echo(f"Finished {ctx.command.name}: {result}")
++
++def on_error(ctx, error):
++    click.echo(f"{ctx.command.name} failed: {error}", err=True)
++
++@click.command(
++    before_hooks=(before,),
++    after_hooks=(after,),
++    error_hooks=(on_error,),
++)
++def cli():
++    return "done"
++```
++
++Hooks run in registration order. Before hooks run after argument parsing and
++before command execution. After hooks run only when execution succeeds. For
++groups, they run after all invoked subcommands and the group's result callback
++complete successfully. If a nested command fails, its error hooks run first,
++then those of each active parent group as the exception propagates outward.
++Argument-parsing errors do not run hooks for the command being parsed. A parent
++group's before hook and callback may already have run before Click parses a
++child command; its after and error hooks are skipped if that parse fails.
++
++An exception from a before hook, command callback, child command, result
++callback, or after hook runs the active command's error hooks. If an error hook
++raises, later error hooks are skipped and the new exception propagates with the
++active exception as its context. Hook return values are ignored.
++`Context.invoke` retains its callback-invocation behavior and runs hooks around
++the target command's callback when given a `Command`.
++Context resource teardown happens outside command invocation; teardown errors
++retain Click's existing behavior and do not trigger lifecycle error hooks.
+diff --git a/src/click/core.py b/src/click/core.py
+index c3efc74..548c84d 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -901,6 +901,8 @@ class Context:
+         .. versionchanged:: 3.2
+             A new context is created, and missing arguments use default values.
+         """
++        other_cmd: Command | None = None
++
+         if isinstance(callback, Command):
+             other_cmd = callback
+ 
+@@ -931,7 +933,14 @@ class Context:
+             ctx = self
+ 
+         with augment_usage_errors(self), ctx:
+-            return callback(*args, **kwargs)
++            invoke_callback = t.cast("t.Callable[..., V]", callback)
++
++            if other_cmd is not None:
++                return other_cmd._invoke_with_hooks(
++                    ctx, lambda: invoke_callback(*args, **kwargs)
++                )
++
++            return invoke_callback(*args, **kwargs)
+ 
+     def forward(self, cmd: Command, /, *args: t.Any, **kwargs: t.Any) -> t.Any:
+         """Similar to :meth:`invoke` but fills in default keyword
+@@ -980,6 +989,24 @@ class Context:
+         return self._parameter_source.get(name)
+ 
+ 
++def _validate_command_hooks(
++    name: str, hooks: cabc.Sequence[t.Callable[..., t.Any]]
++) -> tuple[t.Callable[..., t.Any], ...]:
++    if isinstance(hooks, (str, bytes)) or not isinstance(hooks, cabc.Sequence):
++        raise TypeError(f"{name} must be a sequence of callables")
++
++    if not all(callable(hook) for hook in hooks):
++        raise TypeError(f"{name} must contain only callables")
++
++    return tuple(hooks)
++
++
++# Nested command contexts share meta, so parse errors must remain marked until
++# every active invocation wrapper has unwound.
++_COMMAND_HOOK_DEPTH_KEY = f"{__name__}.command_hook_depth"
++_COMMAND_HOOK_PARSE_ERROR_KEY = f"{__name__}.command_hook_parse_error"
++
++
+ class Command:
+     """Commands are the basic building block of command line interfaces in
+     Click.  A basic command handles command line parsing and might dispatch
+@@ -1007,6 +1034,11 @@ class Command:
+                         indicating that the command is deprecated and highlights
+                         its deprecation in --help. The message can be customized
+                         by using a string as the value.
++    :param before_hooks: Callables invoked with the context before execution.
++    :param after_hooks: Callables invoked with the context and result after
++                        successful execution.
++    :param error_hooks: Callables invoked with the context and exception when
++                        execution fails.
+ 
+     .. versionchanged:: 8.2
+         This is the base class for all commands, not ``BaseCommand``.
+@@ -1055,6 +1087,9 @@ class Command:
+     no_args_is_help: bool
+     hidden: bool
+     deprecated: bool | str
++    before_hooks: tuple[t.Callable[..., t.Any], ...]
++    after_hooks: tuple[t.Callable[..., t.Any], ...]
++    error_hooks: tuple[t.Callable[..., t.Any], ...]
+ 
+     def __init__(
+         self,
+@@ -1070,6 +1105,10 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        *,
++        before_hooks: cabc.Sequence[t.Callable[..., t.Any]] = (),
++        after_hooks: cabc.Sequence[t.Callable[..., t.Any]] = (),
++        error_hooks: cabc.Sequence[t.Callable[..., t.Any]] = (),
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1099,6 +1138,9 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        self.before_hooks = _validate_command_hooks("before_hooks", before_hooks)
++        self.after_hooks = _validate_command_hooks("after_hooks", after_hooks)
++        self.error_hooks = _validate_command_hooks("error_hooks", error_hooks)
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1422,8 +1464,44 @@ class Command:
+ 
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+-        in the right way.
++        in the right way, with lifecycle hooks around command execution.
+         """
++        return self._invoke_with_hooks(ctx, lambda: self._invoke(ctx))
++
++    def _invoke_with_hooks(
++        self, ctx: Context, invoke: t.Callable[[], t.Any]
++    ) -> t.Any:
++        meta = ctx.meta
++        hook_depth = meta.get(_COMMAND_HOOK_DEPTH_KEY, 0) + 1
++        meta[_COMMAND_HOOK_DEPTH_KEY] = hook_depth
++
++        try:
++            try:
++                for hook in self.before_hooks:
++                    hook(ctx)
++
++                result = invoke()
++
++                for hook in self.after_hooks:
++                    hook(ctx, result)
++
++                return result
++            except BaseException as exc:
++                if not meta.get(_COMMAND_HOOK_PARSE_ERROR_KEY):
++                    for hook in self.error_hooks:
++                        hook(ctx, exc)
++
++                raise
++        finally:
++            hook_depth -= 1
++
++            if hook_depth:
++                meta[_COMMAND_HOOK_DEPTH_KEY] = hook_depth
++            else:
++                meta.pop(_COMMAND_HOOK_DEPTH_KEY, None)
++                meta.pop(_COMMAND_HOOK_PARSE_ERROR_KEY, None)
++
++    def _invoke(self, ctx: Context) -> t.Any:
+         if self.deprecated:
+             message = _(
+                 "DeprecationWarning: The command {name!r} is deprecated.{extra_message}"
+@@ -2040,7 +2118,7 @@ class Group(Command):
+ 
+         return ctx.args
+ 
+-    def invoke(self, ctx: Context) -> t.Any:
++    def _invoke(self, ctx: Context) -> t.Any:
+         def _process_result(value: t.Any) -> t.Any:
+             if self._result_callback is not None:
+                 value = ctx.invoke(self._result_callback, value, **ctx.params)
+@@ -2052,7 +2130,7 @@ class Group(Command):
+                 # invoked with the group return value for regular
+                 # groups, or an empty list for chained groups.
+                 with ctx:
+-                    rv = super().invoke(ctx)
++                    rv = super()._invoke(ctx)
+                     return _process_result([] if self.chain else rv)
+             ctx.fail(_("Missing command."))
+ 
+@@ -2071,8 +2149,13 @@ class Group(Command):
+                 cmd_name, cmd, args = self.resolve_command(ctx, args)
+                 assert cmd is not None
+                 ctx.invoked_subcommand = cmd_name
+-                super().invoke(ctx)
+-                sub_ctx = cmd.make_context(cmd_name, args, parent=ctx)
++                super()._invoke(ctx)
++                try:
++                    sub_ctx = cmd.make_context(cmd_name, args, parent=ctx)
++                except BaseException:
++                    ctx.meta[_COMMAND_HOOK_PARSE_ERROR_KEY] = True
++                    raise
++
+                 with sub_ctx:
+                     return _process_result(sub_ctx.command.invoke(sub_ctx))
+ 
+@@ -2083,7 +2166,7 @@ class Group(Command):
+         # but nothing else.
+         with ctx:
+             ctx.invoked_subcommand = "*" if args else None
+-            super().invoke(ctx)
++            super()._invoke(ctx)
+ 
+             # Otherwise we make every single context and invoke them in a
+             # chain.  In that case the return value to the result processor
+@@ -2092,13 +2175,18 @@ class Group(Command):
+             while args:
+                 cmd_name, cmd, args = self.resolve_command(ctx, args)
+                 assert cmd is not None
+-                sub_ctx = cmd.make_context(
+-                    cmd_name,
+-                    args,
+-                    parent=ctx,
+-                    allow_extra_args=True,
+-                    allow_interspersed_args=False,
+-                )
++                try:
++                    sub_ctx = cmd.make_context(
++                        cmd_name,
++                        args,
++                        parent=ctx,
++                        allow_extra_args=True,
++                        allow_interspersed_args=False,
++                    )
++                except BaseException:
++                    ctx.meta[_COMMAND_HOOK_PARSE_ERROR_KEY] = True
++                    raise
++
+                 contexts.append(sub_ctx)
+                 args, sub_ctx.args = sub_ctx.args, []
+ 

@@ -1,0 +1,119 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 11,
+            "passed": 11,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796207022.9577243,
+            "stop": 1796207023.0224328
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_required_group_requires_explicit_member_even_with_default",
+                "status": "passed",
+                "duration": 0.0015608280000378727,
+                "start": 1796207023.0131488,
+                "stop": 1796207023.0148673,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_required_group_accepts_environment_value",
+                "status": "passed",
+                "duration": 0.0004387660001157201,
+                "start": 1796207023.0150023,
+                "stop": 1796207023.0155358,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_required_group_accepts_prompt_value",
+                "status": "passed",
+                "duration": 0.000436301999798161,
+                "start": 1796207023.0156453,
+                "stop": 1796207023.0162144,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_required_group_counts_explicit_false_flag",
+                "status": "passed",
+                "duration": 0.0005040230007580249,
+                "start": 1796207023.016334,
+                "stop": 1796207023.0169213,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_mutually_exclusive_group_rejects_multiple_members",
+                "status": "passed",
+                "duration": 0.0006845080006314674,
+                "start": 1796207023.0170302,
+                "stop": 1796207023.017807,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_required_mutually_exclusive_group_requires_exactly_one",
+                "status": "passed",
+                "duration": 0.0006868560003567836,
+                "start": 1796207023.0179167,
+                "stop": 1796207023.0186908,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_option_groups_do_not_add_help_headings",
+                "status": "passed",
+                "duration": 0.0005281740004647872,
+                "start": 1796207023.018798,
+                "stop": 1796207023.019415,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_option_group_rejects_invalid_definitions",
+                "status": "passed",
+                "duration": 0.0006232160003492027,
+                "start": 1796207023.019524,
+                "stop": 1796207023.020256,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_command_without_groups_preserves_existing_behavior",
+                "status": "passed",
+                "duration": 0.0007374240003628074,
+                "start": 1796207023.0203664,
+                "stop": 1796207023.0211937,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_feature_switch_options_still_allow_last_option_to_win",
+                "status": "passed",
+                "duration": 0.0004162940003880067,
+                "start": 1796207023.021306,
+                "stop": 1796207023.0218098,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_dual_boolean_option_pair_remains_unchanged",
+                "status": "passed",
+                "duration": 0.0003531259999363101,
+                "start": 1796207023.0219173,
+                "stop": 1796207023.0223446,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

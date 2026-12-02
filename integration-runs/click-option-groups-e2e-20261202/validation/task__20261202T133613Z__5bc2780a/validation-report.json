@@ -1,0 +1,26 @@
+{
+  "task": {
+    "id": "task",
+    "name": "Unvalidated task specification",
+    "baseline_commit": ""
+  },
+  "harbor_version": null,
+  "test_selectors": {
+    "feature": [],
+    "regression": [],
+    "feature_count": 0,
+    "regression_count": 0
+  },
+  "baseline": null,
+  "harbor": {
+    "nop": null,
+    "oracle": null
+  },
+  "artifact_directory": ".",
+  "errors": [
+    "Pytest collection did not produce structured selector evidence. Details: <local-path>"
+  ],
+  "warnings": [],
+  "final_validation_status": "failed",
+  "generated_at_utc": "2026-12-02T13:36:13.504197+00:00"
+}

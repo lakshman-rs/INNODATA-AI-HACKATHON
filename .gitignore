@@ -1,0 +1,65 @@
+# Python bytecode and test/tool caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local environment and credential files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+*.credentials
+*.token
+secrets.*
+credentials.*
+
+# Machine/editor temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Obsolete analyzer output tied to a machine-specific Click checkout
+/task-generation/analyzer/analysis_report.json
+
+# Raw Harbor metadata, agent output, and logs can contain local paths. Keep
+# sanitized reports, validation-report.json, CTRF, and verifier test-stdout.txt.
+/validation/**/config.json
+/validation/**/lock.json
+/validation/**/result.json
+/validation/**/manifest.json
+/validation/**/reward.txt
+/validation/**/agent/
+/validation/**/*.log
+/validation/**/*.command.json
+/validation/**/exception.txt
+
+/integration-runs/**/config.json
+/integration-runs/**/lock.json
+/integration-runs/**/result.json
+/integration-runs/**/manifest.json
+/integration-runs/**/reward.txt
+/integration-runs/**/agent/
+/integration-runs/**/*.log
+/integration-runs/**/*.command.json
+/integration-runs/**/exception.txt
+
+/generated_tasks/click-command-lifecycle-hooks/click/

@@ -1,0 +1,629 @@
+def test_basic_functionality(runner):
+def test_param_named_help(runner, help_names, params, args, expected_output):
+def test_param_squatting_help_option_name(runner):
+def test_option_reusing_help_flag(runner):
+def test_repr():
+def test_return_values():
+def test_basic_group(runner):
+def test_group_commands_dict(runner):
+def test_group_from_list(runner):
+def test_string_option(runner, args, expect):
+def test_int_option(runner, args, expect):
+def test_uuid_option(runner, args, expect):
+def test_float_option(runner, args, expect):
+def test_boolean_switch(runner, args, default, expect):
+def test_boolean_flag(runner, default, args, expect):
+def test_boolean_conversion(runner, value, expect):
+def test_flag_value_dual_options(runner, default, args, expected):
+def test_file_option(runner, tmp_path):
+def test_file_lazy_mode(runner, tmp_path):
+def test_path_option(runner, tmp_path):
+def test_choice_option(runner):
+def test_choice_argument(runner):
+def test_choice_argument_enum(runner):
+def test_choice_argument_custom_type(runner):
+def test_choice_argument_none(runner):
+def test_choice_argument_optional_metavar(runner):
+def test_datetime_argument_optional_metavar(runner):
+def test_datetime_option_default(runner):
+def test_datetime_option_custom(runner):
+def test_required_option(runner):
+def test_evaluation_order(runner):
+def test_hidden_option(runner):
+def test_hidden_command(runner):
+def test_hidden_group(runner):
+def test_summary_line(runner):
+def test_help_invalid_default(runner):
+def test_version_option_resolves_import_name_to_distribution(runner, monkeypatch):
+def test_version_option_ambiguous_import_name_errors(runner, monkeypatch):
+def test_version_option_unknown_package_errors(runner, monkeypatch):
+def test_custom_version_option(runner, args):
+def test_custom_version_option_receives_context(runner):
+def test_cast_multi_default(runner, nargs, multiple, default, expect):
+def test_runner():
+def test_echo_stdin_stream():
+def test_echo_stdin_prompts():
+    def test_python_input():
+    def test_prompt(foo):
+    def test_hidden_prompt(foo):
+    def test_multiple_prompts(foo, bar):
+def test_echo_stdin_control_bytes(data, echo, read):
+def test_echo_stdin_control_byte_is_not_a_line(read_lines):
+def test_runner_with_stream():
+def test_prompts():
+def test_getchar():
+def test_catch_exceptions():
+def test_catch_exceptions_cli_runner():
+def test_with_color():
+def test_with_color_errors():
+def test_with_color_but_pause_not_blocking():
+def test_with_echo_via_pager():
+def test_exit_code_and_output_from_sys_exit():
+def test_env():
+def test_stderr():
+def test_args(args, expected_output):
+def test_setting_prog_name_in_extra():
+def test_command_standalone_mode_returns_value():
+def test_context_settings_color(runner_color, context_settings, context_color, styled):
+def test_context_settings_override_command(terminal_width):
+def test_context_settings_duplicates_extra():
+def test_file_stdin_attrs(runner):
+def test_isolated_runner(runner):
+def test_isolated_runner_custom_tempdir(runner, tmp_path):
+def test_tempdir_replacement_pattern(runner, tmp_path):
+def test_tempdir_isolation_is_thread_safe():
+def test_isolation_stderr_errors():
+def test_isolation_flushes_unflushed_stderr():
+def test_pdb_uses_real_streams():
+def test_pdb_explicit_streams_honored():
+def test_pdb_init_restored_after_invoke():
+def test_capture_invalid_mode():
+def test_capture_fd_windows_error():
+def test_capture_fd_os_write():
+def test_capture_fd_stale_reference():
+def test_capture_fd_logging_handler(tmp_path):
+def test_capture_fd_faulthandler():
+def test_capture_sys_fileno_raises():
+def test_capture_fd_stderr_separation():
+def test_capture_fd_nesting():
+def test_capture_pytest_matrix(
+def test_attr_deprecated(module, name, target):
+def test_unknown_attribute_raises(module):
+def test_context_protected_args_deprecated():
+def test_parameter_human_readable_name_deprecated(param, expected):
+def test_parameter_human_readable_name_override_deprecated(base):
+def test_parameter_subclass_without_override_is_silent(base):
+def test_isolated_filesystem_deprecated(runner):
+def test_unusable_name_deprecated(make_param, match):
+def test_usable_name_not_deprecated(recwarn, make_param):
+def test_unusable_name_names_the_release_that_refuses_it(make_param):
+def test_unnormalized_explicit_name_deprecated(decl, expect):
+def test_normalized_explicit_name_not_deprecated(recwarn, decls):
+def test_unnormalized_name_on_a_refused_option_is_silent():
+def test_basic_chaining(runner):
+def test_chaining_help(runner, args, expect):
+def test_chaining_with_options(runner):
+def test_no_command_result_callback(runner, chain, expect):
+def test_chaining_with_arguments(runner):
+def test_pipeline(runner, args, input, expect):
+def test_args_and_chain(runner):
+def test_group_arg_behavior(runner):
+def test_group_chaining(runner):
+def test_command():
+def test_group():
+def test_nested_group(args: list[str], word: str, expect: list[str]) -> None:
+def test_group_command_same_option():
+def test_chained():
+def test_help_option():
+def test_argument_order():
+def test_argument_default():
+def test_type_choice():
+def test_choice_special_characters():
+def test_choice_conflicting_prefix():
+def test_option_count():
+def test_option_optional():
+def test_path_types(type, expect):
+def test_absolute_path():
+def test_option_flag():
+def test_flag_option_with_nargs_option():
+def test_option_custom():
+def test_option_multiple():
+def test_option_nargs():
+def test_argument_nargs():
+def test_double_dash():
+def test_hidden():
+def test_add_different_name():
+def test_completion_item_data():
+def test_full_source(runner, shell):
+def test_full_source_powershell(runner):
+def test_full_complete(runner, shell, env, expect):
+def test_source_uses_lf_line_endings(monkeypatch):
+def test_zsh_full_complete_with_colons(
+def test_context_settings(runner):
+def test_choice_case_sensitive(value, expect):
+def test_add_completion_class():
+def test_add_completion_class_with_name():
+def test_add_completion_class_decorator():
+def test_files_closed(tmp_path) -> None:
+def test_fish_format_completion_escapes_help():
+def test_powershell_format_completion_escapes_help():
+def test_parameter(obj, expect):
+def test_command(obj, expect):
+def test_context():
+def test_paramtype_no_name():
+def test_param_to_info_dict_help(make_param, help_in, help_out):
+def test_param_to_info_dict_deprecated_help(make_param, help_in, deprecated, help_out):
+def test_argument_to_info_dict_nargs():
+def test_command_to_info_dict_multiple_arguments():
+def test_ensure_context_objects(runner):
+def test_get_context_objects(runner):
+def test_get_context_objects_no_ensuring(runner):
+def test_get_context_objects_missing(runner):
+def test_multi_enter(runner):
+def test_global_context_object(runner):
+def test_context_meta(runner):
+def test_make_pass_meta_decorator(runner):
+def test_make_pass_meta_decorator_doc():
+def test_hiding_of_unset_sentinel_in_callbacks():
+def test_context_pushing():
+    def test_callback():
+def test_pass_obj(runner):
+def test_close_before_pop(runner):
+def test_close_before_exit(runner):
+def test_multiple_eager_callbacks(runner, cli_args, expect):
+def test_no_state_leaks(runner):
+def test_with_resource():
+def test_with_resource_exception() -> None:
+def test_with_resource_nested_exception() -> None:
+def test_make_pass_decorator_args(runner):
+def test_propagate_show_default_setting(runner):
+def test_exit_not_standalone():
+def test_parameter_source(runner, option_args, invoke_args, expect):
+def test_propagate_opt_prefixes():
+def test_make_default_short_help(value, max_length, alter, expect):
+def test_echo_via_pager(monkeypatch, capfd, pager_cmd, test, tmp_path):
+def test_echo_via_pager_yields_before_exception(monkeypatch, tmp_path):
+def test_stress_echo_via_pager_exception_cleanup(_, monkeypatch, tmp_path):
+def test_unset_sentinel():
+def test_sentinel_value_is_a_bare_object(sentinel):
+def test_sentinel_duplication_preserves_identity(sentinel, duplicate):
+def test_parameter_duplication(duplicate):
+def test_iter_lazyfile(tmpdir):
+def test_filename_formatting():
+def test_echo(runner):
+def test_echo_custom_file():
+def test_echo_no_streams(monkeypatch, runner):
+def test_echo_with_capsys(capsys):
+def test_echo_color_flag(monkeypatch, capfd):
+def test_echo_writing_to_standard_error(capfd, monkeypatch):
+def test_prompts(runner):
+    def test_no():
+def test_confirm_repeat(runner):
+def test_open_file(runner, tmp_path):
+def test_open_file_pathlib_dash(runner):
+def test_open_file_ignore_errors_stdin(runner):
+def test_open_file_respects_ignore(tmp_path):
+def test_open_file_ignore_invalid_utf8(tmp_path):
+def test_open_file_ignore_no_encoding(tmp_path):
+def test_open_file_atomic_permissions_existing_file(runner, tmp_path, permissions):
+def test_open_file_atomic_permissions_new_file(runner, tmp_path):
+def test_prompt_cast_default(capfd, monkeypatch):
+def test_prompt_default_round_trips_through_type(capfd, monkeypatch):
+def test_prompt_default_validated_by_type(capfd, monkeypatch):
+def test_prompts_abort(monkeypatch, capsys):
+def test_full_prompt_passed_to_readline(monkeypatch, call, expected_prompt):
+def test_prompts_eof(runner):
+def test_styling(styles, codes, text):
+def test_styling_invalid_color(param, value):
+def test_unstyle_exception_message():
+def test_unstyle_other_ansi(text, expect):
+def test_detect_program_name(path, main, expected):
+def test_iter_keepopenfile(tmpdir):
+def test_expand_args(monkeypatch):
+def test_split_arg_string(value, expect):
+def test_parser_default_prefixes():
+def test_parser_collects_prefixes():
+def test_path_dash_no_byteswarning():
+def test_path_resolve_symlink(tmp_path, runner):
+def test_path_surrogates(tmp_path, monkeypatch):
+def test_invalid_path_with_esc_sequence():
+def test_path_type(runner, cls, expect):
+def test_path_converted_type_parameter_at_runtime():
+def test_convert_type_from_container_default(default):
+def test_explicit_container_type_splits_string(container_type, value, expected):
+def test_type_inferred_from_default(default, expected):
+def test_type_inferred_from_nested_sequence_default():
+def test_explicit_dict_type_rejects_string():
+def test_file_surrogates(type, tmp_path):
+def test_choice_get_invalid_choice_message():
+def test_func_param_type_uses_value_error_message(error_message, expected):
+def test_range(type, value, expect):
+def test_range_fail(type, value, expect):
+def test_param_type_input_parameter_defaults_at_runtime():
+def test_param_type_subclass_omitting_input_parameter():
+def test_range(type, value, expect):
+def test_range_fail(type, value, expect):
+def test_float_range_no_clamp_open():
+def test_prefixes(runner):
+def test_invalid_option(runner):
+def test_deprecated_usage(runner, deprecated):
+def test_deprecated_empty_help_no_leading_space(help_text, deprecated, expected):
+def test_help_spec(param_decls, kwargs, hidden, expected):
+def test_spec(param_decls, expected_spec, expected_name):
+def test_spec_with_explicit_name():
+def test_deprecated_warning(runner, deprecated):
+def test_deprecated_required(runner):
+def test_deprecated_prompt(runner):
+def test_invalid_nargs(runner):
+def test_nargs_tup_composite_mult(runner):
+def test_counting(runner):
+def test_unknown_options(runner, unknown_flag):
+def test_suggest_possible_options(runner, value, expect):
+def test_multiple_required(runner):
+def test_good_defaults_for_multiple(runner, multiple, nargs, default, expected):
+def test_bad_defaults_for_multiple(
+def test_empty_envvar(runner, env_key):
+def test_multiple_envvar(runner):
+def test_envvar_container_type(runner):
+def test_boolean_flag_envvar(runner, envvar_name, envvar_value, expected):
+def test_boolean_envvar_bad_values(runner, value):
+def test_multiple_default_help(runner):
+def test_show_default_default_map(runner):
+def test_show_default_container_defaults(runner):
+def test_multiple_default_type():
+def test_multiple_default_composite_type():
+def test_type_from_default_container(default):
+def test_parse_multiple_default_composite_type(runner):
+def test_dynamic_default_help_unset(runner):
+def test_dynamic_default_help_text(runner):
+def test_dynamic_default_help_special_method(runner):
+def test_intrange_default_help_text(type, expect):
+def test_count_default_type_help():
+def test_file_type_help_default():
+def test_toupper_envvar_prefix(runner):
+def test_auto_envvar_uses_the_transformed_name(runner):
+def test_auto_envvar_ignores_decl_case(runner):
+def test_auto_envvar_prefix_is_upper_cased(runner):
+def test_auto_envvar_flattens_name_case(runner):
+def test_auto_envvar_upper_can_change_length(runner):
+def test_explicit_envvar_case_sensitivity(runner, env, expect):
+def test_explicit_envvar_list_keeps_each_spelling(runner, name):
+def test_nargs_envvar(runner):
+def test_show_envvar(runner):
+def test_show_envvar_auto_prefix(runner):
+def test_show_envvar_auto_prefix_dash_in_command(runner):
+def test_show_envvar_empty(runner, envvar, auto_envvar_prefix, expected):
+def test_custom_validation(runner):
+def test_callback_validates_prompt(runner, monkeypatch):
+def test_winstyle_options(runner):
+def test_legacy_options(runner):
+def test_required_option(value, expect_missing, processed_value):
+def test_missing_required_flag(runner):
+def test_missing_choice(runner):
+def test_missing_envvar(runner):
+def test_missing_envvar_sequence(runner, envvar, expected):
+def test_case_insensitive_choice(runner):
+def test_case_insensitive_choice_returned_exactly(runner):
+def test_option_help_preserve_paragraphs(runner):
+def test_argument_custom_class(runner):
+def test_option_custom_class(runner):
+def test_option_custom_class_can_override_type_cast_value_and_never_sees_unset(
+def test_option_custom_class_reusable(runner):
+def test_help_option_custom_names_and_class(runner, custom_class, name_specs, expected):
+def test_bool_flag_with_type(runner):
+def test_aliases_for_flags(runner):
+def test_option_names(runner, option_args, expected):
+def test_option_name_case_transform_can_collide(runner):
+def test_option_name_case_variants_share_one_parameter(runner):
+def test_option_name_keeps_its_normalization_form(runner):
+def test_option_name_must_be_an_identifier():
+def test_option_prompt_still_guards_against_a_nameless_option():
+def test_option_name_check_applies_when_not_exposed():
+def test_option_explicit_name_carries_a_refused_declaration(runner):
+def test_option_name_may_be_a_python_keyword(runner):
+def test_flag_duplicate_names(runner):
+def test_show_default_boolean_flag_name(runner, default, expect):
+def test_show_true_default_boolean_flag_value(runner):
+def test_hide_false_default_boolean_flag_value(runner, default):
+def test_show_default_string(runner):
+def test_string_show_default_shows_custom_string_in_prompt(runner):
+def test_show_default_with_empty_string(runner, default, expected):
+def test_do_not_show_no_default(runner):
+def test_do_not_show_default_empty_multiple():
+def test_show_default_precedence(ctx_value, opt_value, extra_value, expect):
+def test_option_with_optional_value(runner, args, expect):
+def test_multiple_option_with_optional_value(runner):
+def test_type_from_flag_value():
+def test_flag_value_and_default(runner, opt_params, args, expected):
+def test_invalid_flag_definition(runner, args, opts):
+def test_default_dual_option_callback(runner, default, args, expected):
+def test_envvar_string_flag_value(runner, flag_value, envvar_value, expected):
+def test_flag_auto_detection(
+def test_invalid_flag_combinations(runner, kwargs, message):
+def test_non_flag_with_non_negatable_default(runner):
+def test_choice_usage_rendering(runner, choices, metavar):
+def test_choice_default_rendering(runner, choices, default, default_string):
+def test_duplicate_names_warning(runner, opts_one, opts_two):
+def test_dual_options_custom_type_sentinel_flag_value(runner, sentinel, args, expected):
+def test_custom_type_flag_value_standalone_option(runner, opt_params, args, expected):
+def test_custom_type_flag_value_dual_options(
+def test_callable_flag_value_not_instantiated(runner, opt_params, args, expected):
+def test_callable_flag_value_default_map(runner):
+def test_callable_flag_value_show_default(runner):
+def test_callable_flag_value_get_default_override(
+def test_flag_value_not_stringified_for_custom_types(runner):
+def test_custom_type_container_flag_value(
+def test_bool_flag_pair_default(runner, default, args, expected):
+def test_bool_flag_group_competition(runner, opts, args, expected):
+def test_bool_flag_group_competition_with_envvar(
+def test_bool_flag_group_competition_with_default_map(
+def test_bool_flag_group_parameter_source(
+def test_flag_group_competition_non_boolean(runner, opts, args, expected):
+def test_flag_group_unset_vs_none_vs_explicit(
+def test_flag_group_competition_duplicate_option_name(runner):
+def test_argument_sharing_param_name_warning(runner):
+def test_options_sharing_name_no_warning(runner):
+def test_flag_group_competition_repeated_cmdline(runner, args, expected):
+def test_flag_group_competition_four_flags(runner, opts, args, expected):
+def test_flag_group_competition_envvar_prefix_and_unset_default_map(
+def test_flag_value_on_option_with_zero_or_one_args(flag_type, args, expect_output):
+def test_basic_functionality(runner):
+def test_wrapping_long_options_strings(runner):
+def test_wrapping_long_command_name(runner):
+def test_formatting_empty_help_lines(runner):
+def test_formatting_usage_error(runner):
+def test_formatting_usage_error_metavar_missing_arg(runner):
+def test_formatting_usage_error_metavar_bad_arg(runner):
+def test_formatting_usage_error_nested(runner):
+def test_formatting_usage_error_no_help(runner):
+def test_formatting_usage_custom_help(runner):
+def test_formatting_usage_error_help_hint(
+def test_formatting_custom_type_metavar(runner):
+def test_truncating_docstring(runner):
+def test_truncating_docstring_no_help(runner):
+def test_removing_multiline_marker(runner):
+def test_global_show_default(runner):
+def test_formatting_with_options_metavar_empty(runner):
+def test_help_formatter_write_text():
+def test_wrap_text_visible_width(body, width, initial_indent):
+def test_wrap_text_keeps_words_whole(text, width, expected):
+def test_wrap_text_rejects_width_below_one():
+def test_wrap_under_indent_wider_than_width_returns(wrap, expected):
+def test_write_usage_styled_prefix_keeps_arguments_on_one_line():
+def test_help_formatter_write_usage(
+def test_help_formatter_write_usage_without_args_styled_prefix():
+def test_help_formatter_write_usage_keeps_arguments_whole(width, args, expected):
+def test_help_formatter_keeps_words_whole(write):
+def test_command_write_usage_no_args(runner, command_kwargs, expected_usage_line):
+def test_option_normalization(runner):
+def test_choice_normalization(runner):
+def test_command_normalization(runner):
+def test_interrupt_while_reporting_abort(monkeypatch, source, interrupt_at):
+def test_interrupt_while_reporting_error(monkeypatch):
+def test_late_interrupt_with_disabled_standalone_mode(monkeypatch):
+def test_interrupt_while_exiting_after_success(monkeypatch):
+def test_is_jupyter_kernel_output():
+def test_should_strip_ansi(
+def test_strip_ansi_removes_full_sequence(seq):
+def test_strip_ansi_is_superset_of_legacy(params, final):
+def test_strip_ansi_mixed_content(text, expected):
+def test_strip_ansi_stops_at_final_byte():
+def test_strip_ansi_leaves_plain_text(text):
+def test_strip_ansi_leaves_incomplete_sequences(text):
+def test_strip_ansi_is_idempotent():
+def test_term_len(text, visible):
+def test_ansi_re_matches_whole_sequence(seq):
+def test_nargs_star(runner):
+def test_nargs_tup(runner):
+def test_nargs_tup_composite(runner, opts):
+def test_nargs_mismatch_with_tuple_type():
+def test_nargs_err(runner):
+def test_argument_names(runner, decl, expect):
+def test_argument_normalizes_an_identifier_decl():
+def test_parameter_name_is_an_identifier_or_deprecated(count, expose_value):
+def test_argument_requires_its_one_declaration():
+def test_argument_name_check_applies_when_not_exposed():
+def test_argument_metavar_renders_what_a_declaration_may_not(runner):
+def test_parameter_name_transform(cls, form, decl, expect):
+def test_option_explicit_name_keeps_its_case(decl, expect):
+def test_parameter_name_not_an_identifier_is_deprecated(cls, form, decl):
+def test_parameter_name_identifier_check_follows_the_unicode_table(cls, form, char):
+def test_parameter_name_is_not_nfkc_normalized(runner, decorator, decl, argv):
+def test_argument_name_keeps_its_normalization_form(runner):
+def test_argument_name_case_transform_can_collide(runner):
+def test_argument_name_can_collide_with_an_option(runner):
+def test_argument_has_no_auto_envvar(runner):
+def test_argument_explicit_envvar_case_sensitivity(runner, env, expect):
+def test_bytes_args(runner, monkeypatch):
+def test_file_args(runner, tmp_path):
+def test_path_allow_dash(runner):
+def test_file_atomics(runner, tmp_path):
+def test_stdout_default(runner):
+def test_nargs_envvar(runner, nargs, value, expect):
+def test_nargs_envvar_only_if_values_empty(runner):
+def test_empty_nargs(runner):
+def test_missing_arg(runner):
+def test_required_argument(value, expect_missing, processed_value):
+def test_implicit_non_required(runner):
+def test_argument_help(runner):
+def test_argument_help_options_only_no_arguments_section(runner):
+def test_argument_help_lists_undocumented_arguments(runner):
+def test_argument_help_undocumented_arguments_only_no_section(runner):
+def test_argument_help_deprecated_without_help_lists_all(runner):
+def test_argument_help_empty_string_lists_all(runner):
+def test_argument_get_help_record_never_none(help_text, expected):
+def test_argument_help_optional_metavar(runner):
+def test_deprecated_usage(runner):
+def test_argument_metavar_marks_optional(runner, kwargs, expected):
+def test_deprecated_usage_help_record(runner, deprecated, expected_label):
+def test_deprecated_usage_help_record_without_help(runner):
+def test_spec_and_help_spec(kwargs, expected_spec, expected_help_spec):
+def test_help_spec_matches_help_record(help_text):
+def test_deprecated_empty_help_no_leading_space(help_text, deprecated, expected):
+def test_deprecated_warning(runner, deprecated):
+def test_deprecated_required(runner):
+def test_eat_options(runner):
+def test_nargs_star_ordering(runner):
+def test_nargs_specified_plus_star_ordering(runner):
+def test_good_defaults_for_nargs(runner, argument_params, args, expected):
+def test_bad_defaults_for_nargs(runner, default, message):
+def test_multiple_param_decls_not_allowed(runner):
+def test_multiple_not_allowed():
+def test_subcommand_help(runner):
+def test_nested_subcommand_help(runner):
+def test_when_argument_decorator_is_used_multiple_times_cls_is_preserved():
+def test_duplicate_names_warning(runner, args_one, args_two):
+def test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset(
+def test_command_no_parens(runner):
+def test_custom_command_no_parens(runner):
+def test_group_no_parens(runner):
+def test_params_argument(runner):
+def test_generate_name(name: str) -> None:
+def test_progressbar_strip_regression(runner, monkeypatch):
+def test_progressbar_length_hint(runner, monkeypatch):
+def test_progressbar_no_tty(runner, monkeypatch):
+def test_progressbar_hidden_manual(runner, monkeypatch):
+def test_progressbar_lands_on_final_position(monkeypatch, update_min_steps, drive):
+def test_progressbar_time_per_iteration(runner, avg, expected):
+def test_progressbar_eta(runner, finished, expected):
+def test_progressbar_format_eta(runner, eta, expected):
+def test_progressbar_format_pos(runner, pos, length):
+def test_progressbar_format_bar(runner, length, finished, pos, avg, expected):
+def test_progressbar_format_progress_line(
+def test_progressbar_format_progress_line_with_show_func(runner, test_item):
+def test_progressbar_init_exceptions(runner):
+def test_progressbar_iter_outside_with_exceptions(runner):
+def test_progressbar_is_iterator(runner, monkeypatch):
+def test_choices_list_in_prompt(runner, monkeypatch):
+def test_file_prompt_default_format(runner, file_kwargs):
+def test_secho(runner):
+def test_secho_non_text(runner, value, expect):
+def test_progressbar_yields_all_items(runner):
+def test_progressbar_update(runner, monkeypatch):
+def test_progressbar_item_show_func(runner, monkeypatch):
+def test_progressbar_update_with_item_show_func(runner, monkeypatch):
+def test_progress_bar_update_min_steps(runner):
+def test_getchar_windows(runner, monkeypatch, key_char, echo):
+def test_getchar_special_key_windows(runner, monkeypatch, special_key_char, key_char):
+def test_getchar_windows_exceptions(runner, monkeypatch, key_char, exc):
+def test_fast_edit(runner):
+def test_edit(runner):
+def test_edit_pathlib(runner, tmp_path, use_iterable):
+def test_editor_path_normalization(editor_cmd, filenames, expected_args):
+def test_editor_windows_path_normalization(editor_cmd, expected_cmd):
+def test_editor_env_passed_through():
+def test_editor_failure_exception():
+def test_editor_nonexistent_exception():
+def test_pager_shlex_split(pager_env, expected_parts):
+def test_get_pager_file_with_real_pager_binary_stream(
+def test_echo_via_pager_real_pager_handles_ansi(monkeypatch, capfd, color, expected):
+def test_pipepager_less_detection_matches_stem(
+def test_pipepager_less_detection_case_insensitive_on_windows(monkeypatch, tmp_path):
+def test_pipepager_less_raw_mode_detection(
+def test_echo_via_pager_streams_each_write(monkeypatch):
+def test_get_pager_file_pager_missing_binary_falls_back(monkeypatch, tmp_path):
+def test_get_pager_file_pager_unset_falls_back_when_no_default(monkeypatch, tmp_path):
+def test_get_pager_file_missing_pager_keeps_borrowed_stream_open(monkeypatch):
+def test_echo_via_pager_tty_pager_missing(runner, monkeypatch):
+def test_get_pager_file_nullpager_wraps_textio_stream(
+def test_get_pager_file_nullpager_keeps_stringio_stream(monkeypatch):
+def test_get_pager_file_flushes_stream_on_exception(monkeypatch):
+def test_get_pager_file_close_does_not_close_borrowed_stream(monkeypatch):
+def test_tempfile_pager_accepts_text(monkeypatch, capfd, page):
+def test_tempfile_pager_handles_ansi(
+def test_tempfile_pager_passes_pager_params(monkeypatch, capfd):
+def test_tempfile_pager_closes_file_before_unlink(monkeypatch):
+def test_editor_unclosed_quote():
+def test_prompt_required_with_required(runner, prompt_required, required, args, expect):
+def test_prompt_required_false(runner, args, expect):
+def test_confirmation_prompt(runner, prompt, input, default, expect):
+def test_prompt_and_confirm_ansi_respects_color(
+def test_false_show_default_cause_no_default_display_in_prompt(runner):
+def test_string_show_default_in_prompt(
+def test_flag_value_prompt(
+def test_hide_input_error_message(
+def test_hide_input_confirmation_prompt_mismatch_unaffected(runner):
+def test_hide_input_value_never_leaks_when_err_true(runner):
+def test_light_imports():
+def test_wrapper_close_does_not_close_underlying_buffer():
+def test_wrapper_del_does_not_close_underlying_buffer():
+def test_multiple_wrappers_same_buffer():
+def test_wrapper_preserves_name_and_mode():
+def test_mixer_buffers_survive_wrapper_gc():
+def test_getvalue_after_isolation_exit():
+def test_no_streammixer_del():
+def test_bytesiocopy_writes_to_both():
+def test_bytesiocopy_flush_propagates():
+def test_invoke_with_logger_warning():
+def test_invoke_with_logger_and_prompt():
+def test_sequential_invokes_with_logging():
+def test_invoke_with_stream_handler_on_stderr():
+def test_logging_with_cli_log_level():
+def test_invoke_with_thread_pool():
+def test_invoke_with_threads_writing_to_streams():
+def test_invoke_with_thread_pool_and_exit():
+def test_sequential_threaded_invokes():
+def test_output_isolation_across_invokes():
+def test_stderr_isolation_across_invokes():
+def test_mixed_output_order_preserved():
+def test_exception_does_not_corrupt_next_invoke():
+def test_sys_streams_restored_after_invoke():
+def test_sys_streams_restored_after_exception():
+def test_stress_thread_pool_with_exit(_):
+def test_stress_logging_sequential_invocations(_):
+def test_stress_gc_between_invocations(_):
+def test_file_error_surrogates():
+def test_other_command_invoke(runner):
+def test_other_command_forward(runner):
+def test_forwarded_params_consistency(runner):
+def test_auto_shorthelp(runner):
+def test_command_no_args_is_help(runner):
+def test_default_maps(runner):
+def test_group_with_args(runner, args, exit_code, expect):
+def test_custom_parser(runner):
+    def test_callback(args, filename, verbose):
+def test_object_propagation(runner):
+def test_other_command_invoke_with_defaults(runner, opt_params, expected):
+def test_invoked_subcommand(runner):
+def test_subcommand_metavar_marks_optional(
+def test_aliased_command_canonical_name(runner):
+def test_group_add_command_name(runner):
+def test_iter_params_for_processing(
+def test_get_help_option_names(help_option_names, params, expected):
+def test_help_param_priority(runner):
+def test_unprocessed_options(runner):
+def test_deprecated_in_help_messages(runner, doc, deprecated):
+def test_deprecated_empty_help_no_leading_space(runner, doc, deprecated):
+def test_deprecated_help_text_is_not_translated(runner, monkeypatch):
+def test_deprecated_in_invocation(runner, deprecated):
+def test_command_parse_args_collects_option_prefixes():
+def test_group_parse_args_collects_base_option_prefixes():
+def test_group_invoke_collects_used_option_prefixes(runner):
+def test_abort_exceptions_with_disabled_standalone_mode(runner, exc):
+def test_unknown_command(runner):
+def test_suggest_possible_commands(runner, value, expect):
+def test_length_is_int() -> None:
+def test_generic_on_iterable() -> None:
+def test_basic_defaults(runner, default, type, expected_output, expected_type):
+def test_multiple_defaults(runner):
+def test_nargs_plus_multiple(runner):
+def test_multiple_flag_default(runner):
+def test_flag_default_map(runner):
+def test_shared_param_prefers_first_default(runner):
+def test_lookup_default_returns_hides_sentinel(default_map, key, expected):
+def test_lookup_default_callable_in_default_map(runner):
+def test_default_map_source(runner, args, default_map, expected_value, expected_source):
+def test_parameter_source_during_paramtype_convert(runner):
+def test_parameter_source_during_eager_callback(runner):
+def test_flask_debug_env_not_stomped_by_default_flag(runner, monkeypatch):
+def test_parameter_source_on_parse_result_bypass(runner):
+def test_lookup_default_override_respected(runner):
+def test_default_map_with_callable_flag_value(runner, default_map, args, expected):
+def test_default_map_nargs(runner, default_map, option_kwargs, cli_args, expected):
+def test_unset_in_default_map(runner):
+def test_command_context_class():
+def test_context_invoke_type(runner):
+def test_context_formatter_class():
+def test_group_command_class(runner):
+def test_group_group_class(runner):
+def test_group_group_class_self(runner):

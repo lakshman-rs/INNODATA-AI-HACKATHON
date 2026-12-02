@@ -1,0 +1,174 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 8 items
+
+../tests/test_outputs.py FFF.FF.F                                        [100%]
+
+=================================== FAILURES ===================================
+___________ test_custom_formatter_changes_choice_and_default_prompt ____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e7e02948590>
+capsys = <_pytest.capture.CaptureFixture object at 0x7e7e02948560>
+
+    def test_custom_formatter_changes_choice_and_default_prompt(monkeypatch, capsys):
+        captured = {}
+    
+        def capture(prompt_text):
+            captured["prompt"] = prompt_text
+            return "[choose] "
+    
+        result_holder = {}
+    
+        def fake_input(prompt_text):
+            result_holder["prompt"] = prompt_text
+            return "blue"
+    
+        monkeypatch.setattr("click.termui.visible_prompt_func", fake_input)
+    
+>       result = click.prompt(
+            "Choose a colour",
+            type=click.Choice(["red", "blue"]),
+            default="red",
+            prompt_formatter=capture,
+        )
+E       TypeError: prompt() got an unexpected keyword argument 'prompt_formatter'
+
+/tests/test_outputs.py:21: TypeError
+_______________ test_custom_formatter_is_applied_to_confirmation _______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e7e02c3fe00>
+
+    def test_custom_formatter_is_applied_to_confirmation(monkeypatch):
+        calls = []
+    
+        def capture(prompt_text):
+            calls.append(prompt_text)
+            return f"<{prompt_text}>"
+    
+        responses = iter(["secret", "secret"])
+    
+        monkeypatch.setattr(
+            "click.termui.visible_prompt_func",
+            lambda prompt_text: next(responses),
+        )
+    
+>       result = click.prompt(
+            "Password",
+            hide_input=False,
+            confirmation_prompt=True,
+            prompt_formatter=capture,
+        )
+E       TypeError: prompt() got an unexpected keyword argument 'prompt_formatter'
+
+/tests/test_outputs.py:48: TypeError
+______________ test_hidden_input_preserves_masking_with_formatter ______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e7e0294b4d0>
+capsys = <_pytest.capture.CaptureFixture object at 0x7e7e029483e0>
+
+    def test_hidden_input_preserves_masking_with_formatter(monkeypatch, capsys):
+        monkeypatch.setattr(
+            "click.termui.hidden_prompt_func",
+            lambda prompt_text: "12",
+        )
+    
+>       result = click.prompt(
+            "Password",
+            hide_input=True,
+            type=click.IntRange(10, 20),
+            prompt_formatter=lambda prompt_text: f"[{prompt_text}]",
+        )
+E       TypeError: prompt() got an unexpected keyword argument 'prompt_formatter'
+
+/tests/test_outputs.py:65: TypeError
+___________________ test_formatter_validation[not callable] ____________________
+
+formatter = 'not callable'
+
+    @pytest.mark.parametrize("formatter", [None, "not callable"])
+    def test_formatter_validation(formatter):
+        if formatter is None:
+            return
+    
+        with pytest.raises(TypeError, match="prompt_formatter must be callable"):
+>           click.prompt("Name", prompt_formatter=formatter)
+E           TypeError: prompt() got an unexpected keyword argument 'prompt_formatter'
+
+/tests/test_outputs.py:82: TypeError
+
+During handling of the above exception, another exception occurred:
+
+formatter = 'not callable'
+
+    @pytest.mark.parametrize("formatter", [None, "not callable"])
+    def test_formatter_validation(formatter):
+        if formatter is None:
+            return
+    
+>       with pytest.raises(TypeError, match="prompt_formatter must be callable"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'prompt_formatter must be callable'
+E        Input: "prompt() got an unexpected keyword argument 'prompt_formatter'"
+
+/tests/test_outputs.py:81: AssertionError
+______________________ test_formatter_must_return_string _______________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e7e0294b170>
+
+    def test_formatter_must_return_string(monkeypatch):
+        monkeypatch.setattr("click.termui.visible_prompt_func", lambda prompt_text: "Ada")
+    
+        with pytest.raises(TypeError, match="prompt_formatter must return a string"):
+>           click.prompt("Name", prompt_formatter=lambda prompt_text: 123)
+E           TypeError: prompt() got an unexpected keyword argument 'prompt_formatter'
+
+/tests/test_outputs.py:89: TypeError
+
+During handling of the above exception, another exception occurred:
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e7e0294b170>
+
+    def test_formatter_must_return_string(monkeypatch):
+        monkeypatch.setattr("click.termui.visible_prompt_func", lambda prompt_text: "Ada")
+    
+>       with pytest.raises(TypeError, match="prompt_formatter must return a string"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'prompt_formatter must return a string'
+E        Input: "prompt() got an unexpected keyword argument 'prompt_formatter'"
+
+/tests/test_outputs.py:88: AssertionError
+__________________ test_validation_retry_and_custom_formatter __________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e7e02953e60>
+capsys = <_pytest.capture.CaptureFixture object at 0x7e7e02953b60>
+
+    def test_validation_retry_and_custom_formatter(monkeypatch, capsys):
+        responses = iter(["green", "blue"])
+        monkeypatch.setattr(
+            "click.termui.visible_prompt_func",
+            lambda prompt_text: next(responses),
+        )
+    
+>       result = click.prompt(
+            "Choose",
+            type=click.Choice(["red", "blue"]),
+            prompt_formatter=lambda prompt_text: f"* {prompt_text}",
+        )
+E       TypeError: prompt() got an unexpected keyword argument 'prompt_formatter'
+
+/tests/test_outputs.py:116: TypeError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_formatter_validation[None]
+PASSED ../tests/test_outputs.py::test_default_output_without_formatter
+FAILED ../tests/test_outputs.py::test_custom_formatter_changes_choice_and_default_prompt
+FAILED ../tests/test_outputs.py::test_custom_formatter_is_applied_to_confirmation
+FAILED ../tests/test_outputs.py::test_hidden_input_preserves_masking_with_formatter
+FAILED ../tests/test_outputs.py::test_formatter_validation[not callable] - As...
+FAILED ../tests/test_outputs.py::test_formatter_must_return_string - Assertio...
+FAILED ../tests/test_outputs.py::test_validation_retry_and_custom_formatter
+========================= 6 failed, 2 passed in 0.09s ==========================

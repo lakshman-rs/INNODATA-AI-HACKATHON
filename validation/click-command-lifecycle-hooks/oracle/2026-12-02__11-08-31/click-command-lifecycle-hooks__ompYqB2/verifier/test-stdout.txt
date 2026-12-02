@@ -1,0 +1,448 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 14 items
+
+../tests/test_outputs.py FFFFFFFFF.FFFF                                  [100%]
+
+=================================== FAILURES ===================================
+_______ test_command_hooks_run_in_registration_order_and_preserve_result _______
+
+runner = <click.testing.CliRunner object at 0x7db56940a510>
+
+    def test_command_hooks_run_in_registration_order_and_preserve_result(runner):
+        events = []
+    
+>       command = click.Command(
+            "cli",
+            callback=lambda: (events.append("callback"), "result")[1],
+            before_hooks=(
+                lambda ctx: events.append("before-1"),
+                lambda ctx: events.append("before-2"),
+            ),
+            after_hooks=(
+                lambda ctx, result: events.append(("after-1", result)),
+                lambda ctx, result: events.append(("after-2", result)),
+            ),
+        )
+E       TypeError: Command.__init__() got an unexpected keyword argument 'before_hooks'
+
+/tests/test_outputs.py:15: TypeError
+_____________________ test_command_decorator_accepts_hooks _____________________
+
+runner = <click.testing.CliRunner object at 0x7db568fb7c80>
+
+    def test_command_decorator_accepts_hooks(runner):
+        events = []
+    
+>       @click.command(before_hooks=(lambda ctx: events.append("before"),))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function test_command_decorator_accepts_hooks.<locals>.cli at 0x7db568e07ce0>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'before_hooks'
+
+src/click/decorators.py:244: TypeError
+________________ test_context_invoke_runs_target_command_hooks _________________
+
+runner = <click.testing.CliRunner object at 0x7db568fb6b40>
+
+    def test_context_invoke_runs_target_command_hooks(runner):
+        events = []
+>       target = click.Command(
+            "target",
+            callback=lambda value: value,
+            params=[click.Option(["--value"])],
+            before_hooks=(lambda ctx: events.append(ctx.info_name),),
+            after_hooks=(lambda ctx, result: events.append(result),),
+        )
+E       TypeError: Command.__init__() got an unexpected keyword argument 'before_hooks'
+
+/tests/test_outputs.py:57: TypeError
+____ test_error_hooks_run_for_callback_failure_and_after_hooks_are_skipped _____
+
+runner = <click.testing.CliRunner object at 0x7db568fb7830>
+
+    def test_error_hooks_run_for_callback_failure_and_after_hooks_are_skipped(runner):
+        events = []
+        failure = ValueError("callback failed")
+    
+        def fail():
+            events.append("callback")
+            raise failure
+    
+>       command = click.Command(
+            "cli",
+            callback=fail,
+            before_hooks=(lambda ctx: events.append("before"),),
+            after_hooks=(lambda ctx, result: events.append("after"),),
+            error_hooks=(lambda ctx, exc: events.append(exc),),
+        )
+E       TypeError: Command.__init__() got an unexpected keyword argument 'before_hooks'
+
+/tests/test_outputs.py:84: TypeError
+_________ test_before_hook_failure_skips_command_and_runs_error_hooks __________
+
+runner = <click.testing.CliRunner object at 0x7db568f6bc50>
+
+    def test_before_hook_failure_skips_command_and_runs_error_hooks(runner):
+        events = []
+        failure = RuntimeError("before failed")
+    
+        def before(ctx):
+            events.append("before")
+            raise failure
+    
+>       command = click.Command(
+            "cli",
+            callback=lambda: events.append("callback"),
+            before_hooks=(before,),
+            error_hooks=(lambda ctx, exc: events.append(exc),),
+        )
+E       TypeError: Command.__init__() got an unexpected keyword argument 'before_hooks'
+
+/tests/test_outputs.py:106: TypeError
+___________ test_after_hook_failure_runs_error_hooks_and_propagates ____________
+
+runner = <click.testing.CliRunner object at 0x7db568f6a570>
+
+    def test_after_hook_failure_runs_error_hooks_and_propagates(runner):
+        events = []
+        failure = RuntimeError("after failed")
+    
+        def fail_after(ctx, result):
+            events.append(("after-1", result))
+            raise failure
+    
+>       command = click.Command(
+            "cli",
+            callback=lambda: "result",
+            after_hooks=(
+                fail_after,
+                lambda ctx, result: events.append(("after-2", result)),
+            ),
+            error_hooks=(lambda ctx, exc: events.append(("error", exc)),),
+        )
+E       TypeError: Command.__init__() got an unexpected keyword argument 'after_hooks'
+
+/tests/test_outputs.py:127: TypeError
+_______ test_error_hook_failure_replaces_original_with_exception_context _______
+
+runner = <click.testing.CliRunner object at 0x7db568f6b740>
+
+    def test_error_hook_failure_replaces_original_with_exception_context(runner):
+        original = ValueError("callback failed")
+        hook_failure = RuntimeError("error hook failed")
+        events = []
+    
+        def fail():
+            raise original
+    
+        def fail_error(ctx, exc):
+            events.append(("error-1", exc))
+            raise hook_failure
+    
+>       command = click.Command(
+            "cli",
+            callback=fail,
+            error_hooks=(
+                fail_error,
+                lambda ctx, exc: events.append(("error-2", exc)),
+            ),
+        )
+E       TypeError: Command.__init__() got an unexpected keyword argument 'error_hooks'
+
+/tests/test_outputs.py:155: TypeError
+________________ test_argument_parsing_errors_do_not_run_hooks _________________
+
+runner = <click.testing.CliRunner object at 0x7db568db9790>
+
+    def test_argument_parsing_errors_do_not_run_hooks(runner):
+        events = []
+    
+>       @click.command(error_hooks=(lambda ctx, exc: events.append(exc),))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function test_argument_parsing_errors_do_not_run_hooks.<locals>.cli at 0x7db568dd0c20>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'error_hooks'
+
+src/click/decorators.py:244: TypeError
+__________ test_nested_argument_parsing_errors_do_not_run_error_hooks __________
+
+runner = <click.testing.CliRunner object at 0x7db568dba3f0>
+
+    def test_nested_argument_parsing_errors_do_not_run_error_hooks(runner):
+        events = []
+    
+>       @click.group(
+            before_hooks=(lambda ctx: events.append("parent-before"),),
+            after_hooks=(lambda ctx, result: events.append("parent-after"),),
+            error_hooks=(lambda ctx, exc: events.append("parent-error"),),
+        )
+
+/tests/test_outputs.py:188: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:244: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7db568db8b90>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'after_hooks': (<function test_nested_argument_parsing_errors_do_not_run_error_hooks.<locals>.<lambda> at 0x7db568dd0...ks': (<function test_nested_argument_parsing_errors_do_not_run_error_hooks.<locals>.<lambda> at 0x7db568dd0f40>,), ...}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'before_hooks'
+
+src/click/core.py:1766: TypeError
+__________ test_group_decorator_hooks_wrap_child_and_result_callback ___________
+
+runner = <click.testing.CliRunner object at 0x7db568f6bf80>
+
+    def test_group_decorator_hooks_wrap_child_and_result_callback(runner):
+        events = []
+    
+>       @click.group(
+            before_hooks=(lambda ctx: events.append("group-before"),),
+            after_hooks=(lambda ctx, result: events.append(("group-after", result)),),
+        )
+
+/tests/test_outputs.py:229: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:244: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7db568f6adb0>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'after_hooks': (<function test_group_decorator_hooks_wrap_child_and_result_callback.<locals>.<lambda> at 0x7db568e07b...<function test_group_decorator_hooks_wrap_child_and_result_callback.<locals>.cli at 0x7db568dd0900>, 'help': None, ...}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'before_hooks'
+
+src/click/core.py:1766: TypeError
+_____________ test_direct_chained_group_runs_child_hooks_in_order ______________
+
+runner = <click.testing.CliRunner object at 0x7db568f6a330>
+
+    def test_direct_chained_group_runs_child_hooks_in_order(runner):
+        events = []
+    
+        def result_callback(results):
+            events.append(("result-callback", results))
+            return results
+    
+        group = click.Group(
+            "cli",
+            commands=[
+>               click.Command(
+                    "first",
+                    callback=lambda: (events.append("first-callback"), "first")[1],
+                    before_hooks=(lambda ctx: events.append("first-before"),),
+                    after_hooks=(
+                        lambda ctx, result: events.append(("first-after", result)),
+                    ),
+                ),
+                click.Command(
+                    "second",
+                    callback=lambda: (events.append("second-callback"), "second")[1],
+                    before_hooks=(lambda ctx: events.append("second-before"),),
+                    after_hooks=(
+                        lambda ctx, result: events.append(("second-after", result)),
+                    ),
+                ),
+            ],
+            chain=True,
+            callback=lambda: events.append("group-callback"),
+            result_callback=result_callback,
+            before_hooks=(lambda ctx: events.append("group-before"),),
+            after_hooks=(lambda ctx, result: events.append(("group-after", result)),),
+        )
+E       TypeError: Command.__init__() got an unexpected keyword argument 'before_hooks'
+
+/tests/test_outputs.py:273: TypeError
+__________ test_nested_failure_runs_error_hooks_from_child_to_parent ___________
+
+runner = <click.testing.CliRunner object at 0x7db568fb5220>
+
+    def test_nested_failure_runs_error_hooks_from_child_to_parent(runner):
+        events = []
+        failure = ValueError("child failed")
+    
+>       @click.group(
+            before_hooks=(lambda ctx: events.append("parent-before"),),
+            after_hooks=(lambda ctx, result: events.append("parent-after"),),
+            error_hooks=(lambda ctx, exc: events.append("parent-error"),),
+        )
+
+/tests/test_outputs.py:318: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:244: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7db568fb7980>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'after_hooks': (<function test_nested_failure_runs_error_hooks_from_child_to_parent.<locals>.<lambda> at 0x7db568dd04...oks': (<function test_nested_failure_runs_error_hooks_from_child_to_parent.<locals>.<lambda> at 0x7db568dd05e0>,), ...}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'before_hooks'
+
+src/click/core.py:1766: TypeError
+______________ test_hook_arguments_must_be_sequences_of_callables ______________
+
+    def test_hook_arguments_must_be_sequences_of_callables():
+        with pytest.raises(TypeError, match="before_hooks must contain only callables"):
+>           click.Command("cli", before_hooks=(object(),))
+E           TypeError: Command.__init__() got an unexpected keyword argument 'before_hooks'
+
+/tests/test_outputs.py:361: TypeError
+
+During handling of the above exception, another exception occurred:
+
+    def test_hook_arguments_must_be_sequences_of_callables():
+>       with pytest.raises(TypeError, match="before_hooks must contain only callables"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'before_hooks must contain only callables'
+E        Input: "Command.__init__() got an unexpected keyword argument 'before_hooks'"
+
+/tests/test_outputs.py:360: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_command_without_hooks_preserves_return_and_context_cleanup
+FAILED ../tests/test_outputs.py::test_command_hooks_run_in_registration_order_and_preserve_result
+FAILED ../tests/test_outputs.py::test_command_decorator_accepts_hooks - TypeE...
+FAILED ../tests/test_outputs.py::test_context_invoke_runs_target_command_hooks
+FAILED ../tests/test_outputs.py::test_error_hooks_run_for_callback_failure_and_after_hooks_are_skipped
+FAILED ../tests/test_outputs.py::test_before_hook_failure_skips_command_and_runs_error_hooks
+FAILED ../tests/test_outputs.py::test_after_hook_failure_runs_error_hooks_and_propagates
+FAILED ../tests/test_outputs.py::test_error_hook_failure_replaces_original_with_exception_context
+FAILED ../tests/test_outputs.py::test_argument_parsing_errors_do_not_run_hooks
+FAILED ../tests/test_outputs.py::test_nested_argument_parsing_errors_do_not_run_error_hooks
+FAILED ../tests/test_outputs.py::test_group_decorator_hooks_wrap_child_and_result_callback
+FAILED ../tests/test_outputs.py::test_direct_chained_group_runs_child_hooks_in_order
+FAILED ../tests/test_outputs.py::test_nested_failure_runs_error_hooks_from_child_to_parent
+FAILED ../tests/test_outputs.py::test_hook_arguments_must_be_sequences_of_callables
+========================= 13 failed, 1 passed in 0.19s =========================

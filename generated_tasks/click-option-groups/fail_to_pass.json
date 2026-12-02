@@ -1,0 +1,6 @@
+[
+  "test_named_option_groups_combine_in_parameter_order",
+  "test_option_decorator_accepts_help_group",
+  "test_hidden_group_options_are_not_displayed_or_left_as_empty_headings",
+  "test_help_group_validation"
+]

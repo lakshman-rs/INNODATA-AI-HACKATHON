@@ -1,0 +1,5 @@
+[
+  "test_command_without_groups_preserves_existing_behavior",
+  "test_feature_switch_options_still_allow_last_option_to_win",
+  "test_dual_boolean_option_pair_remains_unchanged"
+]

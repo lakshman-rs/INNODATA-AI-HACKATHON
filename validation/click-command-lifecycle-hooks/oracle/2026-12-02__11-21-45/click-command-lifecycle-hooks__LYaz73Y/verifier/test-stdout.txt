@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 14 items
+
+../tests/test_outputs.py ..............                                  [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_command_hooks_run_in_registration_order_and_preserve_result
+PASSED ../tests/test_outputs.py::test_command_decorator_accepts_hooks
+PASSED ../tests/test_outputs.py::test_context_invoke_runs_target_command_hooks
+PASSED ../tests/test_outputs.py::test_error_hooks_run_for_callback_failure_and_after_hooks_are_skipped
+PASSED ../tests/test_outputs.py::test_before_hook_failure_skips_command_and_runs_error_hooks
+PASSED ../tests/test_outputs.py::test_after_hook_failure_runs_error_hooks_and_propagates
+PASSED ../tests/test_outputs.py::test_error_hook_failure_replaces_original_with_exception_context
+PASSED ../tests/test_outputs.py::test_argument_parsing_errors_do_not_run_hooks
+PASSED ../tests/test_outputs.py::test_nested_argument_parsing_errors_do_not_run_error_hooks
+PASSED ../tests/test_outputs.py::test_command_without_hooks_preserves_return_and_context_cleanup
+PASSED ../tests/test_outputs.py::test_group_decorator_hooks_wrap_child_and_result_callback
+PASSED ../tests/test_outputs.py::test_direct_chained_group_runs_child_hooks_in_order
+PASSED ../tests/test_outputs.py::test_nested_failure_runs_error_hooks_from_child_to_parent
+PASSED ../tests/test_outputs.py::test_hook_arguments_must_be_sequences_of_callables
+============================== 14 passed in 0.07s ==============================

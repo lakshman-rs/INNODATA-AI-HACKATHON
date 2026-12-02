@@ -1,0 +1,74 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 6,
+            "passed": 6,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796204740.430758,
+            "stop": 1796204740.5362089
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_command_help_sections_render_in_order_after_options_before_epilog",
+                "status": "passed",
+                "duration": 0.004071987999850535,
+                "start": 1796204740.5241814,
+                "stop": 1796204740.5289633,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_command_decorator_accepts_help_sections",
+                "status": "passed",
+                "duration": 0.0013774320000266016,
+                "start": 1796204740.5292425,
+                "stop": 1796204740.53081,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_group_help_sections_render_after_commands_before_epilog",
+                "status": "passed",
+                "duration": 0.0011184470004081959,
+                "start": 1796204740.5310419,
+                "stop": 1796204740.5323322,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_help_sections_reject_invalid_values",
+                "status": "passed",
+                "duration": 0.0006805510001868242,
+                "start": 1796204740.5325515,
+                "stop": 1796204740.533423,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_help_output_without_custom_sections_is_unchanged",
+                "status": "passed",
+                "duration": 0.0009995870000238938,
+                "start": 1796204740.533621,
+                "stop": 1796204740.5348835,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_options_and_command_invocation_are_unchanged",
+                "status": "passed",
+                "duration": 0.0008057889995143341,
+                "start": 1796204740.5350945,
+                "stop": 1796204740.536051,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

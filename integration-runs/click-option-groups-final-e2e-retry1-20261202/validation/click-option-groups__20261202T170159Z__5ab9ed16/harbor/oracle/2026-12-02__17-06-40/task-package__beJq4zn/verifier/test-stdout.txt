@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+../tests/test_outputs.py .....                                           [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_named_option_groups_combine_in_parameter_order
+PASSED ../tests/test_outputs.py::test_option_decorator_accepts_help_group
+PASSED ../tests/test_outputs.py::test_hidden_group_options_are_not_displayed_or_left_as_empty_headings
+PASSED ../tests/test_outputs.py::test_help_group_validation
+PASSED ../tests/test_outputs.py::test_ungrouped_help_output_is_unchanged
+============================== 5 passed in 0.11s ===============================

@@ -1,0 +1,187 @@
+{
+  "task": {
+    "id": "click-option-groups",
+    "name": "Native Option Groups",
+    "baseline_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+  },
+  "harbor_version": "0.25.0",
+  "test_selectors": {
+    "feature": [
+      "test_outputs.py::test_named_option_groups_combine_in_parameter_order",
+      "test_outputs.py::test_option_decorator_accepts_help_group",
+      "test_outputs.py::test_hidden_group_options_are_not_displayed_or_left_as_empty_headings",
+      "test_outputs.py::test_help_group_validation"
+    ],
+    "regression": [
+      "test_outputs.py::test_ungrouped_help_output_is_unchanged"
+    ],
+    "feature_count": 4,
+    "regression_count": 1
+  },
+  "baseline": {
+    "status": "passed",
+    "expected_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "actual_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-q",
+      "-rA",
+      "--disable-warnings",
+      "-p",
+      "no:cacheprovider",
+      "-p",
+      "pytest_result_plugin",
+      "--rootdir",
+      ".",
+      "test_outputs.py::test_named_option_groups_combine_in_parameter_order",
+      "test_outputs.py::test_option_decorator_accepts_help_group",
+      "test_outputs.py::test_hidden_group_options_are_not_displayed_or_left_as_empty_headings",
+      "test_outputs.py::test_help_group_validation",
+      "test_outputs.py::test_ungrouped_help_output_is_unchanged"
+    ],
+    "exit_status": 1,
+    "counts": {
+      "feature": 4,
+      "regression": 1,
+      "passed": 1,
+      "failed": 4,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "not_run": 0
+    },
+    "test_results": {
+      "test_outputs.py::test_named_option_groups_combine_in_parameter_order": "failed",
+      "test_outputs.py::test_option_decorator_accepts_help_group": "failed",
+      "test_outputs.py::test_hidden_group_options_are_not_displayed_or_left_as_empty_headings": "failed",
+      "test_outputs.py::test_help_group_validation": "failed",
+      "test_outputs.py::test_ungrouped_help_output_is_unchanged": "passed"
+    },
+    "artifact_paths": {
+      "structured_results": "pytest-results.json",
+      "stdout": "pytest-stdout.log",
+      "stderr": "pytest-stderr.log"
+    },
+    "errors": []
+  },
+  "harbor": {
+    "nop": {
+      "agent": "nop",
+      "status": "passed",
+      "reward": 0.0,
+      "counts": {
+        "expected_feature": 4,
+        "expected_regression": 1,
+        "ctrf_tests": 5,
+        "ctrf_passed": 1,
+        "ctrf_failed": 4,
+        "ctrf_skipped": 0,
+        "observed_passed": 1,
+        "observed_failed": 4,
+        "observed_skipped": 0
+      },
+      "test_results": {
+        "test_outputs.py::test_named_option_groups_combine_in_parameter_order": "failed",
+        "test_outputs.py::test_option_decorator_accepts_help_group": "failed",
+        "test_outputs.py::test_hidden_group_options_are_not_displayed_or_left_as_empty_headings": "failed",
+        "test_outputs.py::test_help_group_validation": "failed",
+        "test_outputs.py::test_ungrouped_help_output_is_unchanged": "passed"
+      },
+      "exception_count": 0,
+      "artifact_paths": {
+        "job_result": "harbor/nop/2026-12-02__14-28-24/result.json",
+        "trial_result": "harbor/nop/2026-12-02__14-28-24/task-package__aEM88or/result.json",
+        "ctrf": "harbor/nop/2026-12-02__14-28-24/task-package__aEM88or/verifier/ctrf.json",
+        "test_stdout": "harbor/nop/2026-12-02__14-28-24/task-package__aEM88or/verifier/test-stdout.txt"
+      },
+      "errors": [],
+      "warnings": [],
+      "process": {
+        "status": "completed",
+        "return_code": 0,
+        "stdout": "harbor/nop.stdout.log",
+        "stderr": "harbor/nop.stderr.log",
+        "command": "harbor/nop.command.json"
+      }
+    },
+    "oracle": {
+      "agent": "oracle",
+      "status": "passed",
+      "reward": 1.0,
+      "counts": {
+        "expected_feature": 4,
+        "expected_regression": 1,
+        "ctrf_tests": 5,
+        "ctrf_passed": 5,
+        "ctrf_failed": 0,
+        "ctrf_skipped": 0,
+        "observed_passed": 5,
+        "observed_failed": 0,
+        "observed_skipped": 0
+      },
+      "test_results": {
+        "test_outputs.py::test_named_option_groups_combine_in_parameter_order": "passed",
+        "test_outputs.py::test_option_decorator_accepts_help_group": "passed",
+        "test_outputs.py::test_hidden_group_options_are_not_displayed_or_left_as_empty_headings": "passed",
+        "test_outputs.py::test_help_group_validation": "passed",
+        "test_outputs.py::test_ungrouped_help_output_is_unchanged": "passed"
+      },
+      "exception_count": 0,
+      "artifact_paths": {
+        "job_result": "harbor/oracle/2026-12-02__14-32-02/result.json",
+        "trial_result": "harbor/oracle/2026-12-02__14-32-02/task-package__Z5SwwPM/result.json",
+        "ctrf": "harbor/oracle/2026-12-02__14-32-02/task-package__Z5SwwPM/verifier/ctrf.json",
+        "test_stdout": "harbor/oracle/2026-12-02__14-32-02/task-package__Z5SwwPM/verifier/test-stdout.txt"
+      },
+      "errors": [],
+      "warnings": [],
+      "process": {
+        "status": "completed",
+        "return_code": 0,
+        "stdout": "harbor/oracle.stdout.log",
+        "stderr": "harbor/oracle.stderr.log",
+        "command": "harbor/oracle.command.json"
+      }
+    }
+  },
+  "artifact_directory": ".",
+  "errors": [],
+  "warnings": [],
+  "final_validation_status": "passed",
+  "generated_at_utc": "2026-12-02T14:36:49.266362+00:00",
+  "harbor_execution": {
+    "version": {
+      "version": "0.25.0",
+      "return_code": 0,
+      "stdout_path": "harbor/version.stdout.log",
+      "stderr_path": "harbor/version.stderr.log",
+      "error": null
+    },
+    "runs": [
+      {
+        "agent": "nop",
+        "status": "completed",
+        "return_code": 0,
+        "output_directory": "harbor/nop",
+        "stdout_path": "harbor/nop.stdout.log",
+        "stderr_path": "harbor/nop.stderr.log",
+        "command_path": "harbor/nop.command.json",
+        "error": null
+      },
+      {
+        "agent": "oracle",
+        "status": "completed",
+        "return_code": 0,
+        "output_directory": "harbor/oracle",
+        "stdout_path": "harbor/oracle.stdout.log",
+        "stderr_path": "harbor/oracle.stderr.log",
+        "command_path": "harbor/oracle.command.json",
+        "error": null
+      }
+    ],
+    "errors": []
+  }
+}

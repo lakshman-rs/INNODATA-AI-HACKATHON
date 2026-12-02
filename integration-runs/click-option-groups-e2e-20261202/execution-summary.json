@@ -1,0 +1,77 @@
+{
+  "workflow": "all",
+  "status": "failed",
+  "dry_run": false,
+  "started_at": "2026-12-02T13:33:58.821078+00:00",
+  "completed_at": "2026-12-02T13:36:13.579924+00:00",
+  "duration_seconds": 134.759,
+  "specification_path": "../../task-generation/config/click-option-groups.json",
+  "output_directory": ".",
+  "task": {
+    "id": "task",
+    "name": "Unvalidated task specification"
+  },
+  "baseline_commit": "",
+  "harbor_version": null,
+  "task_package_path": "task-package",
+  "nop_result": null,
+  "oracle_result": null,
+  "stages": {
+    "analyze": {
+      "status": "passed",
+      "started_at": "2026-12-02T13:33:58.821536+00:00",
+      "completed_at": "2026-12-02T13:34:00.059281+00:00",
+      "duration_seconds": 1.238,
+      "summary": {
+        "source_file_count": 18,
+        "python_module_count": 17,
+        "class_count": 84,
+        "function_count": 574,
+        "test_file_count": 43,
+        "pytest_test_node_id_count": 0
+      },
+      "warnings": [
+        "Pytest collection exited with status 1; collected node IDs may be incomplete."
+      ],
+      "report_path": "analysis-report.json"
+    },
+    "generate": {
+      "status": "passed",
+      "started_at": "2026-12-02T13:34:00.059404+00:00",
+      "completed_at": "2026-12-02T13:36:12.877768+00:00",
+      "duration_seconds": 132.818,
+      "package_path": "task-package",
+      "file_count": 548,
+      "dry_run": false,
+      "output_directory_exists": false
+    },
+    "validate": {
+      "status": "failed",
+      "started_at": "2026-12-02T13:36:12.877945+00:00",
+      "completed_at": "2026-12-02T13:36:13.579669+00:00",
+      "duration_seconds": 0.702,
+      "summary": "failed",
+      "run_path": "validation/task__20261202T133613Z__5bc2780a",
+      "errors": [
+        "Pytest collection did not produce structured selector evidence. Details: <local-path>"
+      ],
+      "warnings": [],
+      "error": "Pytest collection did not produce structured selector evidence. Details: <local-path>"
+    }
+  },
+  "artifact_paths": {
+    "task_package": "task-package",
+    "analysis_report": "analysis-report.json",
+    "validation_run": "validation/task__20261202T133613Z__5bc2780a",
+    "validation_report_json": "validation/task__20261202T133613Z__5bc2780a/validation-report.json",
+    "validation_report_markdown": "validation/task__20261202T133613Z__5bc2780a/REPORT.md",
+    "execution_summary_json": "execution-summary.json",
+    "execution_summary_markdown": "EXECUTION_SUMMARY.md"
+  },
+  "errors": [
+    "Pytest collection did not produce structured selector evidence. Details: <local-path>"
+  ],
+  "warnings": [
+    "Pytest collection exited with status 1; collected node IDs may be incomplete."
+  ]
+}

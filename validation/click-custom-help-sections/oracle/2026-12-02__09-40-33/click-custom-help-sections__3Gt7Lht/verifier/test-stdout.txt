@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 6 items
+
+../tests/test_outputs.py ......                                          [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_command_help_sections_render_in_order_after_options_before_epilog
+PASSED ../tests/test_outputs.py::test_command_decorator_accepts_help_sections
+PASSED ../tests/test_outputs.py::test_group_help_sections_render_after_commands_before_epilog
+PASSED ../tests/test_outputs.py::test_help_sections_reject_invalid_values
+PASSED ../tests/test_outputs.py::test_help_output_without_custom_sections_is_unchanged
+PASSED ../tests/test_outputs.py::test_options_and_command_invocation_are_unchanged
+============================== 6 passed in 0.11s ===============================

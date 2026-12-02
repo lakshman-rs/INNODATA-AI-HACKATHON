@@ -1,0 +1,65 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 5,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796231547.301384,
+            "stop": 1796231547.4150035
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_named_option_groups_combine_in_parameter_order",
+                "status": "passed",
+                "duration": 0.004333984004915692,
+                "start": 1796231547.4036252,
+                "stop": 1796231547.4084024,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_option_decorator_accepts_help_group",
+                "status": "passed",
+                "duration": 0.00204888399457559,
+                "start": 1796231547.4087746,
+                "stop": 1796231547.4110854,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_hidden_group_options_are_not_displayed_or_left_as_empty_headings",
+                "status": "passed",
+                "duration": 0.0009419150010216981,
+                "start": 1796231547.4113872,
+                "stop": 1796231547.4124882,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_help_group_validation",
+                "status": "passed",
+                "duration": 0.0004512609993980732,
+                "start": 1796231547.4126787,
+                "stop": 1796231547.4132617,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_ungrouped_help_output_is_unchanged",
+                "status": "passed",
+                "duration": 0.0011498509993543848,
+                "start": 1796231547.4135125,
+                "stop": 1796231547.414809,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

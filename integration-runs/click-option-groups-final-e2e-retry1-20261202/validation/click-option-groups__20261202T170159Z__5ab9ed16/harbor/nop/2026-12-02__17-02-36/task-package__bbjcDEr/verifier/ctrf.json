@@ -1,0 +1,77 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 1,
+            "failed": 4,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796231155.3236237,
+            "stop": 1796231155.6464016
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_named_option_groups_combine_in_parameter_order",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0006848299999546725,
+                "start": 1796231155.4323993,
+                "stop": 1796231155.498801,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x729fb7092ff0>\n\n    def test_named_option_groups_combine_in_parameter_order(runner):\n        command = click.Command(\n            \"cli\",\n            params=[\n>               click.Option(\n                    [\"--host\"], help=\"Server host.\", help_group=\"Connection\"\n                ),\n                click.Option([\"--verbose\"], is_flag=True, help=\"Verbose output.\"),\n                click.Option(\n                    [\"--token\"], help=\"Access token.\", help_group=\"Security\"\n                ),\n                click.Option(\n                    [\"--port\"], type=int, help=\"Server port.\", help_group=\"Connection\"\n                ),\n            ],\n        )\n\n/tests/test_outputs.py:15: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <[AttributeError(\"'Option' object has no attribute 'name'\") raised in repr()] Option object at 0x729fb7092db0>\nparam_decls = ['--host'], show_default = None, prompt = False\nconfirmation_prompt = False, prompt_required = True, hide_input = False\nis_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False\nallow_from_autoenv = True, type = None, help = 'Server host.', hidden = False\nshow_choices = True, show_envvar = False, deprecated = False\nattrs = {'help_group': 'Connection'}\n\n    def __init__(\n        self,\n        param_decls: cabc.Sequence[str] | None = None,\n        show_default: bool | str | None = None,\n        prompt: bool | str = False,\n        confirmation_prompt: bool | str = False,\n        prompt_required: bool = True,\n        hide_input: bool = False,\n        is_flag: bool | None = None,\n        flag_value: t.Any = UNSET,\n        multiple: bool = False,\n        count: bool = False,\n        allow_from_autoenv: bool = True,\n        type: types.ParamType[t.Any] | t.Any | None = None,\n        help: str | None = None,\n        hidden: bool = False,\n        show_choices: bool = True,\n        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        **attrs: t.Any,\n    ) -> None:\n>       super().__init__(\n            param_decls,\n            type=type,\n            multiple=multiple,\n            deprecated=deprecated,\n            help=help,\n            **attrs,\n        )\nE       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'\n\nsrc/click/core.py:3154: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::test_option_decorator_accepts_help_group",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.000609855997026898,
+                "start": 1796231155.4990897,
+                "stop": 1796231155.5472157,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x729fb70d7290>\n\n    def test_option_decorator_accepts_help_group(runner):\n        @click.command()\n>       @click.option(\"--config\", help_group=\"Configuration\", help=\"Config file.\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:48: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/click/decorators.py:370: in decorator\n    _param_memo(f, cls(param_decls, **attrs))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <[AttributeError(\"'Option' object has no attribute 'name'\") raised in repr()] Option object at 0x729fb70dd6a0>\nparam_decls = ('--config',), show_default = None, prompt = False\nconfirmation_prompt = False, prompt_required = True, hide_input = False\nis_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False\nallow_from_autoenv = True, type = None, help = 'Config file.', hidden = False\nshow_choices = True, show_envvar = False, deprecated = False\nattrs = {'help_group': 'Configuration'}\n\n    def __init__(\n        self,\n        param_decls: cabc.Sequence[str] | None = None,\n        show_default: bool | str | None = None,\n        prompt: bool | str = False,\n        confirmation_prompt: bool | str = False,\n        prompt_required: bool = True,\n        hide_input: bool = False,\n        is_flag: bool | None = None,\n        flag_value: t.Any = UNSET,\n        multiple: bool = False,\n        count: bool = False,\n        allow_from_autoenv: bool = True,\n        type: types.ParamType[t.Any] | t.Any | None = None,\n        help: str | None = None,\n        hidden: bool = False,\n        show_choices: bool = True,\n        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        **attrs: t.Any,\n    ) -> None:\n>       super().__init__(\n            param_decls,\n            type=type,\n            multiple=multiple,\n            deprecated=deprecated,\n            help=help,\n            **attrs,\n        )\nE       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'\n\nsrc/click/core.py:3154: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::test_hidden_group_options_are_not_displayed_or_left_as_empty_headings",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0005935040026088245,
+                "start": 1796231155.5475082,
+                "stop": 1796231155.5902529,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x729fb70dcb00>\n\n    def test_hidden_group_options_are_not_displayed_or_left_as_empty_headings(runner):\n        command = click.Command(\n            \"cli\",\n            params=[\n>               click.Option(\n                    [\"--secret\"],\n                    help=\"Private value.\",\n                    help_group=\"Private\",\n                    hidden=True,\n                ),\n                click.Option(\n                    [\"--visible\"],\n                    help=\"Visible value.\",\n                    help_group=\"Public\",\n                ),\n            ],\n        )\n\n/tests/test_outputs.py:66: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <[AttributeError(\"'Option' object has no attribute 'name'\") raised in repr()] Option object at 0x729fb70dcb90>\nparam_decls = ['--secret'], show_default = None, prompt = False\nconfirmation_prompt = False, prompt_required = True, hide_input = False\nis_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False\nallow_from_autoenv = True, type = None, help = 'Private value.', hidden = True\nshow_choices = True, show_envvar = False, deprecated = False\nattrs = {'help_group': 'Private'}\n\n    def __init__(\n        self,\n        param_decls: cabc.Sequence[str] | None = None,\n        show_default: bool | str | None = None,\n        prompt: bool | str = False,\n        confirmation_prompt: bool | str = False,\n        prompt_required: bool = True,\n        hide_input: bool = False,\n        is_flag: bool | None = None,\n        flag_value: t.Any = UNSET,\n        multiple: bool = False,\n        count: bool = False,\n        allow_from_autoenv: bool = True,\n        type: types.ParamType[t.Any] | t.Any | None = None,\n        help: str | None = None,\n        hidden: bool = False,\n        show_choices: bool = True,\n        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        **attrs: t.Any,\n    ) -> None:\n>       super().__init__(\n            param_decls,\n            type=type,\n            multiple=multiple,\n            deprecated=deprecated,\n            help=help,\n            **attrs,\n        )\nE       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'\n\nsrc/click/core.py:3154: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::test_help_group_validation",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0008967239991761744,
+                "start": 1796231155.5907137,
+                "stop": 1796231155.631705,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_help_group_validation():\n        with pytest.raises(TypeError, match=\"help_group\"):\n            click.Option([\"--name\"], help_group=1)\n    \n        with pytest.raises(ValueError, match=\"help_group\"):\n>           click.Option([\"--name\"], help_group=\"\")\n\n/tests/test_outputs.py:110: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <[AttributeError(\"'Option' object has no attribute 'name'\") raised in repr()] Option object at 0x729fb70de540>\nparam_decls = ['--name'], show_default = None, prompt = False\nconfirmation_prompt = False, prompt_required = True, hide_input = False\nis_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False\nallow_from_autoenv = True, type = None, help = None, hidden = False\nshow_choices = True, show_envvar = False, deprecated = False\nattrs = {'help_group': ''}\n\n    def __init__(\n        self,\n        param_decls: cabc.Sequence[str] | None = None,\n        show_default: bool | str | None = None,\n        prompt: bool | str = False,\n        confirmation_prompt: bool | str = False,\n        prompt_required: bool = True,\n        hide_input: bool = False,\n        is_flag: bool | None = None,\n        flag_value: t.Any = UNSET,\n        multiple: bool = False,\n        count: bool = False,\n        allow_from_autoenv: bool = True,\n        type: types.ParamType[t.Any] | t.Any | None = None,\n        help: str | None = None,\n        hidden: bool = False,\n        show_choices: bool = True,\n        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        **attrs: t.Any,\n    ) -> None:\n>       super().__init__(\n            param_decls,\n            type=type,\n            multiple=multiple,\n            deprecated=deprecated,\n            help=help,\n            **attrs,\n        )\nE       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'\n\nsrc/click/core.py:3154: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::test_ungrouped_help_output_is_unchanged",
+                "status": "passed",
+                "duration": 0.013784648002911126,
+                "start": 1796231155.6320698,
+                "stop": 1796231155.6461108,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

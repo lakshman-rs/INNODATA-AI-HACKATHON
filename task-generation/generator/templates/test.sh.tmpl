@@ -1,0 +1,8 @@
+#!/bin/bash
+
+export PYTHONPATH=@@SOURCE_IMPORT_PATH_UNQUOTED@@:${PYTHONPATH:-}
+if pytest --ctrf /logs/verifier/ctrf.json @@SELECTOR_ARGUMENTS@@ -rA; then
+  echo 1 > /logs/verifier/reward.txt
+else
+  echo 0 > /logs/verifier/reward.txt
+fi

@@ -1,0 +1,146 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 14,
+            "passed": 14,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796210560.0751824,
+            "stop": 1796210560.143378
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_command_hooks_run_in_registration_order_and_preserve_result",
+                "status": "passed",
+                "duration": 0.0005961220012977719,
+                "start": 1796210560.1348135,
+                "stop": 1796210560.1355782,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_command_decorator_accepts_hooks",
+                "status": "passed",
+                "duration": 0.00047725999684189446,
+                "start": 1796210560.1357107,
+                "stop": 1796210560.1362891,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_context_invoke_runs_target_command_hooks",
+                "status": "passed",
+                "duration": 0.00035952900179836433,
+                "start": 1796210560.136406,
+                "stop": 1796210560.136844,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_error_hooks_run_for_callback_failure_and_after_hooks_are_skipped",
+                "status": "passed",
+                "duration": 0.0003647860030469019,
+                "start": 1796210560.1369505,
+                "stop": 1796210560.1373992,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_before_hook_failure_skips_command_and_runs_error_hooks",
+                "status": "passed",
+                "duration": 0.0003248250013712095,
+                "start": 1796210560.1375277,
+                "stop": 1796210560.1379294,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_after_hook_failure_runs_error_hooks_and_propagates",
+                "status": "passed",
+                "duration": 0.00034443699951225426,
+                "start": 1796210560.1380274,
+                "stop": 1796210560.1384547,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_error_hook_failure_replaces_original_with_exception_context",
+                "status": "passed",
+                "duration": 0.0003208519992767833,
+                "start": 1796210560.1385598,
+                "stop": 1796210560.1389587,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_argument_parsing_errors_do_not_run_hooks",
+                "status": "passed",
+                "duration": 0.00044838500070909504,
+                "start": 1796210560.139055,
+                "stop": 1796210560.139586,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_nested_argument_parsing_errors_do_not_run_error_hooks",
+                "status": "passed",
+                "duration": 0.0004784240009030327,
+                "start": 1796210560.1396928,
+                "stop": 1796210560.1402645,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_command_without_hooks_preserves_return_and_context_cleanup",
+                "status": "passed",
+                "duration": 0.00035439299972495064,
+                "start": 1796210560.1403701,
+                "stop": 1796210560.140808,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_group_decorator_hooks_wrap_child_and_result_callback",
+                "status": "passed",
+                "duration": 0.00043141199967067223,
+                "start": 1796210560.1409097,
+                "stop": 1796210560.1414254,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_direct_chained_group_runs_child_hooks_in_order",
+                "status": "passed",
+                "duration": 0.0004614429999492131,
+                "start": 1796210560.141526,
+                "stop": 1796210560.1420674,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_nested_failure_runs_error_hooks_from_child_to_parent",
+                "status": "passed",
+                "duration": 0.0005101690003357362,
+                "start": 1796210560.1421995,
+                "stop": 1796210560.1427965,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_hook_arguments_must_be_sequences_of_callables",
+                "status": "passed",
+                "duration": 0.0003060240014747251,
+                "start": 1796210560.1428993,
+                "stop": 1796210560.1432815,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

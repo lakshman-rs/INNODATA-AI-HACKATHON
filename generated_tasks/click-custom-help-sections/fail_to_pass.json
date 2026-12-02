@@ -1,0 +1,6 @@
+[
+  "test_command_help_sections_render_in_order_after_options_before_epilog",
+  "test_command_decorator_accepts_help_sections",
+  "test_group_help_sections_render_after_commands_before_epilog",
+  "test_help_sections_reject_invalid_values"
+]

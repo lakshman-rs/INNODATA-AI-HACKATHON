@@ -1,0 +1,103 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 7,
+            "passed": 1,
+            "failed": 6,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796154333.90022,
+            "stop": 1796154333.9681058
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_custom_formatter_changes_choice_and_default_prompt",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0004960079995726119,
+                "start": 1796154333.9476776,
+                "stop": 1796154333.9559853,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a7c7b5f4fe0>\ncapsys = <_pytest.capture.CaptureFixture object at 0x7a7c7b5fd4f0>\n\n    def test_custom_formatter_changes_choice_and_default_prompt(monkeypatch, capsys):\n        captured = {}\n    \n        def capture(prompt_text):\n            captured[\"prompt\"] = prompt_text\n            return \"[choose] \"\n    \n        result_holder = {}\n    \n        def fake_input(prompt_text):\n            result_holder[\"prompt\"] = prompt_text\n            return \"blue\"\n    \n        monkeypatch.setattr(\"click.termui.visible_prompt_func\", fake_input)\n    \n>       result = click.prompt(\n            \"Choose a colour\",\n            type=click.Choice([\"red\", \"blue\"]),\n            default=\"red\",\n            prompt_formatter=capture,\n        )\nE       TypeError: prompt() got an unexpected keyword argument 'prompt_formatter'\n\n/tests/test_outputs.py:21: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::test_custom_formatter_is_applied_to_confirmation",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00028239900075277546,
+                "start": 1796154333.9561553,
+                "stop": 1796154333.958114,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a7c7b5ff740>\n\n    def test_custom_formatter_is_applied_to_confirmation(monkeypatch):\n        calls = []\n    \n        def capture(prompt_text):\n            calls.append(prompt_text)\n            return f\"<{prompt_text}>\"\n    \n        responses = iter([\"secret\", \"secret\"])\n    \n        monkeypatch.setattr(\n            \"click.termui.visible_prompt_func\",\n            lambda prompt_text: next(responses),\n        )\n    \n>       result = click.prompt(\n            \"Password\",\n            hide_input=False,\n            confirmation_prompt=True,\n            prompt_formatter=capture,\n        )\nE       TypeError: prompt() got an unexpected keyword argument 'prompt_formatter'\n\n/tests/test_outputs.py:48: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::test_hidden_input_preserves_masking_with_formatter",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00033843300025182543,
+                "start": 1796154333.958267,
+                "stop": 1796154333.9602065,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a7c7b5fda60>\ncapsys = <_pytest.capture.CaptureFixture object at 0x7a7c7b5fdeb0>\n\n    def test_hidden_input_preserves_masking_with_formatter(monkeypatch, capsys):\n        monkeypatch.setattr(\n            \"click.termui.hidden_prompt_func\",\n            lambda prompt_text: \"12\",\n        )\n    \n>       result = click.prompt(\n            \"Password\",\n            hide_input=True,\n            type=click.IntRange(10, 20),\n            prompt_formatter=lambda prompt_text: f\"[{prompt_text}]\",\n        )\nE       TypeError: prompt() got an unexpected keyword argument 'prompt_formatter'\n\n/tests/test_outputs.py:65: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::test_formatter_validation",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0001909909997266368,
+                "start": 1796154333.960328,
+                "stop": 1796154333.9605985,
+                "file_path": "test_outputs.py",
+                "tags": [
+                    "parametrize::formatter::[None, 'not callable']"
+                ],
+                "trace": "formatter = 'not callable'\n\n    @pytest.mark.parametrize(\"formatter\", [None, \"not callable\"])\n    def test_formatter_validation(formatter):\n        if formatter is None:\n            return\n    \n        with pytest.raises(TypeError, match=\"prompt_formatter must be callable\"):\n>           click.prompt(\"Name\", prompt_formatter=formatter)\nE           TypeError: prompt() got an unexpected keyword argument 'prompt_formatter'\n\n/tests/test_outputs.py:82: TypeError\n\nDuring handling of the above exception, another exception occurred:\n\nformatter = 'not callable'\n\n    @pytest.mark.parametrize(\"formatter\", [None, \"not callable\"])\n    def test_formatter_validation(formatter):\n        if formatter is None:\n            return\n    \n>       with pytest.raises(TypeError, match=\"prompt_formatter must be callable\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AssertionError: Regex pattern did not match.\nE        Regex: 'prompt_formatter must be callable'\nE        Input: \"prompt() got an unexpected keyword argument 'prompt_formatter'\"\n\n/tests/test_outputs.py:81: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_formatter_must_return_string",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00029815799916832475,
+                "start": 1796154333.963201,
+                "stop": 1796154333.9655669,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a7c7b643ce0>\n\n    def test_formatter_must_return_string(monkeypatch):\n        monkeypatch.setattr(\"click.termui.visible_prompt_func\", lambda prompt_text: \"Ada\")\n    \n        with pytest.raises(TypeError, match=\"prompt_formatter must return a string\"):\n>           click.prompt(\"Name\", prompt_formatter=lambda prompt_text: 123)\nE           TypeError: prompt() got an unexpected keyword argument 'prompt_formatter'\n\n/tests/test_outputs.py:89: TypeError\n\nDuring handling of the above exception, another exception occurred:\n\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a7c7b643ce0>\n\n    def test_formatter_must_return_string(monkeypatch):\n        monkeypatch.setattr(\"click.termui.visible_prompt_func\", lambda prompt_text: \"Ada\")\n    \n>       with pytest.raises(TypeError, match=\"prompt_formatter must return a string\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AssertionError: Regex pattern did not match.\nE        Regex: 'prompt_formatter must return a string'\nE        Input: \"prompt() got an unexpected keyword argument 'prompt_formatter'\"\n\n/tests/test_outputs.py:88: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_default_output_without_formatter",
+                "status": "passed",
+                "duration": 0.00026458699994691415,
+                "start": 1796154333.9656804,
+                "stop": 1796154333.9660285,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_validation_retry_and_custom_formatter",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.000310383001306036,
+                "start": 1796154333.9661312,
+                "stop": 1796154333.9679985,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a7c7b643920>\ncapsys = <_pytest.capture.CaptureFixture object at 0x7a7c7b640110>\n\n    def test_validation_retry_and_custom_formatter(monkeypatch, capsys):\n        responses = iter([\"green\", \"blue\"])\n        monkeypatch.setattr(\n            \"click.termui.visible_prompt_func\",\n            lambda prompt_text: next(responses),\n        )\n    \n>       result = click.prompt(\n            \"Choose\",\n            type=click.Choice([\"red\", \"blue\"]),\n            prompt_formatter=lambda prompt_text: f\"* {prompt_text}\",\n        )\nE       TypeError: prompt() got an unexpected keyword argument 'prompt_formatter'\n\n/tests/test_outputs.py:116: TypeError",
+                "message": "The test failed in the call phase"
+            }
+        ]
+    }
+}

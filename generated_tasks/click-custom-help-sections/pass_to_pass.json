@@ -1,0 +1,4 @@
+[
+  "test_help_output_without_custom_sections_is_unchanged",
+  "test_options_and_command_invocation_are_unchanged"
+]

@@ -1,0 +1,3 @@
+[
+  "test_command_without_hooks_preserves_return_and_context_cleanup"
+]

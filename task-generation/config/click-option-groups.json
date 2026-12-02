@@ -1,0 +1,30 @@
+{
+  "task_id": "click-option-groups",
+  "task_name": "Native Option Groups",
+  "repository_path": "../../click",
+  "repository_layout": {
+    "source_directory": "src/click",
+    "test_directory": "tests"
+  },
+  "baseline_git_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "feature_description": "Add a small, backward-compatible API for organizing Click options under named headings in a command's --help output.",
+  "acceptance_criteria": [
+    "click.Option(..., help_group=\"Connection\") and @click.option(..., help_group=\"Connection\") are supported.",
+    "Repeated group names produce one heading, and grouped options appear in parameter declaration order.",
+    "Ordinary options remain in Options, with no output change when grouping is unused.",
+    "Hidden options are not shown and do not leave empty group headings.",
+    "Existing parsing and invocation behavior is unchanged.",
+    "Focused feature and regression tests pass."
+  ],
+  "feature_pytest_node_ids": [
+    "test_outputs.py::test_named_option_groups_combine_in_parameter_order",
+    "test_outputs.py::test_option_decorator_accepts_help_group",
+    "test_outputs.py::test_hidden_group_options_are_not_displayed_or_left_as_empty_headings",
+    "test_outputs.py::test_help_group_validation"
+  ],
+  "regression_pytest_node_ids": [
+    "test_outputs.py::test_ungrouped_help_output_is_unchanged"
+  ],
+  "reference_solution_location": "../../generated_tasks/click-option-groups/solution/solve.sh",
+  "output_task_package_directory": "../../generated_tasks/click-option-groups"
+}

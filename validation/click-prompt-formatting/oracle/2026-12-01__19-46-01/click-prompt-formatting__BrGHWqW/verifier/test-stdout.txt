@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 8 items
+
+../tests/test_outputs.py ........                                        [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_custom_formatter_changes_choice_and_default_prompt
+PASSED ../tests/test_outputs.py::test_custom_formatter_is_applied_to_confirmation
+PASSED ../tests/test_outputs.py::test_hidden_input_preserves_masking_with_formatter
+PASSED ../tests/test_outputs.py::test_formatter_validation[None]
+PASSED ../tests/test_outputs.py::test_formatter_validation[not callable]
+PASSED ../tests/test_outputs.py::test_formatter_must_return_string
+PASSED ../tests/test_outputs.py::test_default_output_without_formatter
+PASSED ../tests/test_outputs.py::test_validation_retry_and_custom_formatter
+============================== 8 passed in 0.05s ===============================

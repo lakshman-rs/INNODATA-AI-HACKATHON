@@ -1,0 +1,8 @@
+[
+  "test_outputs.py::test_custom_formatter_changes_choice_and_default_prompt",
+  "test_outputs.py::test_custom_formatter_is_applied_to_confirmation",
+  "test_outputs.py::test_hidden_input_preserves_masking_with_formatter",
+  "test_outputs.py::test_formatter_validation[not callable]",
+  "test_outputs.py::test_formatter_must_return_string",
+  "test_outputs.py::test_validation_retry_and_custom_formatter"
+]
