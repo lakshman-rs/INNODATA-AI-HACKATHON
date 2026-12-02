@@ -1,0 +1,35 @@
+name: Factory Unit Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository and submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pytest
+        run: python -m pip install --upgrade pip pytest
+
+      - name: Run factory unit tests
+        run: |
+          python -m pytest \
+            task-generation/config/tests \
+            task-generation/analyzer/tests \
+            task-generation/generator/tests \
+            task-generation/testing/tests \
+            task-generation/harbor/tests \
+            task-generation/tests
