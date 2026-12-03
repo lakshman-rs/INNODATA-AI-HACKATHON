@@ -92,13 +92,19 @@ def render_batch_markdown(summary: dict[str, Any]) -> str:
         "",
     ]
     for item in summary["tasks"]:
+        harbor_detail = f"`{item.get('harbor_status', 'not_run')}`"
+        if "harbor_nop_reward" in item or "harbor_oracle_reward" in item:
+            harbor_detail += (
+                f" (nop=`{item.get('harbor_nop_reward', 'n/a')}`, "
+                f"oracle=`{item.get('harbor_oracle_reward', 'n/a')}`)"
+            )
         lines.append(
             f"- **{item['task_id']}** (`{item['status']}`): "
             f"quality=`{item.get('quality_status', 'n/a')}` "
             f"({item.get('quality_score', 'n/a')}/100), "
             f"duplicates=`{item.get('duplicate_status', 'n/a')}`, "
             f"baseline=`{item.get('baseline_status', 'not_run')}`, "
-            f"harbor=`{item.get('harbor_status', 'not_run')}`"
+            f"harbor={harbor_detail}"
         )
         for err in item.get("errors", []):
             lines.append(f"  - Error: {err}")

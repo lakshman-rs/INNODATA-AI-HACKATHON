@@ -1,0 +1,57 @@
+name: Track 1 Harbor Batch Validation (Manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  track1-harbor-batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository and submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pytest and Harbor 0.25.0
+        run: python -m pip install --upgrade pip pytest "harbor==0.25.0"
+
+      - name: Check tool versions
+        run: |
+          python --version
+          python -m pytest --version
+          harbor --version
+          docker --version
+
+      - name: Run Track 1 five-task batch with Harbor NOP and Oracle
+        run: |
+          python task-generation/cli.py batch \
+            --specs-dir task-generation/track1-tasks/specs \
+            --reference-dir generated_tasks \
+            --output-dir "${{ runner.temp }}/track1-harbor-${{ github.run_id }}-${{ github.run_attempt }}" \
+            --run-harbor
+
+      - name: Publish batch summary to job summary
+        if: always()
+        run: |
+          SUMMARY_MD="${{ runner.temp }}/track1-harbor-${{ github.run_id }}-${{ github.run_attempt }}/BATCH_SUMMARY.md"
+          if [ -f "$SUMMARY_MD" ]; then
+            cat "$SUMMARY_MD" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload Track 1 batch outputs and Harbor logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: track1-harbor-batch-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/track1-harbor-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 14
+          if-no-files-found: warn
