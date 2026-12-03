@@ -1,10 +1,17 @@
-name: Track 1 Harbor Batch Validation (Manual)
+name: Track 1 Harbor Batch Validation
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feature/validation-tests-and-ci
 
 permissions:
   contents: read
+
+concurrency:
+  group: track1-harbor-batch-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   track1-harbor-batch:
