@@ -26,6 +26,11 @@ from repository_analyzer import (  # noqa: E402
     RepositoryAnalysisError,
     RepositoryAnalyzer,
 )
+from task_quality import (  # noqa: E402
+    evaluate_task_quality,
+    render_quality_markdown,
+    write_quality_report,
+)
 from task_spec_validator import (  # noqa: E402
     TaskSpecValidationError,
     load_and_validate_task_spec,
@@ -509,6 +514,31 @@ def _execute_all(args: argparse.Namespace) -> int:
     return 0 if summary["status"] in {"passed", "dry_run"} else 1
 
 
+def _execute_quality(args: argparse.Namespace) -> int:
+    try:
+        report = evaluate_task_quality(
+            args.target,
+            reference_dir=args.reference_dir,
+        )
+        if args.output_dir is not None:
+            write_quality_report(report, args.output_dir)
+    except (FileExistsError, FileNotFoundError, NotADirectoryError, json.JSONDecodeError, ValueError, OSError) as error:
+        print(f"Error: {error}", file=sys.stderr)
+        return 1
+
+    if args.json:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+    else:
+        print(render_quality_markdown(report))
+
+    status = report["overall_status"]
+    if status == "PASS":
+        return 0
+    if status == "WARNING":
+        return 2
+    return 1
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="task-factory",
@@ -550,12 +580,45 @@ def _build_parser() -> argparse.ArgumentParser:
                 action="store_true",
                 help="Explicitly authorize Harbor NOP/Oracle execution.",
             )
+
+    quality_cmd = subparsers.add_parser(
+        "quality",
+        help="Score task quality and check for cross-task duplicates (read-only).",
+        description="Score task quality and check for cross-task duplicates (read-only).",
+    )
+    quality_cmd.add_argument(
+        "--target",
+        required=True,
+        type=Path,
+        help="Path to a task specification JSON or generated task package directory.",
+    )
+    quality_cmd.add_argument(
+        "--reference-dir",
+        required=False,
+        default=None,
+        type=Path,
+        help="Optional directory of reference specs or generated packages.",
+    )
+    quality_cmd.add_argument(
+        "--output-dir",
+        required=False,
+        default=None,
+        type=Path,
+        help="Optional new output directory for quality-report.json and QUALITY_REPORT.md.",
+    )
+    quality_cmd.add_argument(
+        "--json",
+        action="store_true",
+        help="Print machine-readable JSON output instead of Markdown.",
+    )
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
+    if args.command == "quality":
+        return _execute_quality(args)
     if args.command == "all":
         return _execute_all(args)
     if args.command == "validate" and not args.run_harbor:
