@@ -18,6 +18,7 @@ for _directory in ("config", "analyzer", "generator", "testing", "harbor"):
     if _path not in sys.path:
         sys.path.insert(0, _path)
 
+from batch_runner import BatchError, run_batch  # noqa: E402
 from package_generator import (  # noqa: E402
     PackageGenerationError,
     TaskPackageGenerator,
@@ -514,6 +515,23 @@ def _execute_all(args: argparse.Namespace) -> int:
     return 0 if summary["status"] in {"passed", "dry_run"} else 1
 
 
+def _execute_batch(args: argparse.Namespace) -> int:
+    try:
+        summary = run_batch(
+            args.specs_dir,
+            args.output_dir,
+            reference_dir=args.reference_dir,
+            dry_run=args.dry_run,
+            run_harbor=args.run_harbor,
+        )
+    except (BatchError, OSError) as error:
+        print(f"Error: {error}", file=sys.stderr)
+        return 1
+
+    print(json.dumps(summary, indent=2, ensure_ascii=False))
+    return 0 if summary["status"] in {"passed", "dry_run"} else 1
+
+
 def _execute_quality(args: argparse.Namespace) -> int:
     try:
         report = evaluate_task_quality(
@@ -611,12 +629,49 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Print machine-readable JSON output instead of Markdown.",
     )
+
+    batch_cmd = subparsers.add_parser(
+        "batch",
+        help="Quality-gate, generate, and validate multiple task specs in one run.",
+        description="Quality-gate, generate, and validate multiple task specs in one run.",
+    )
+    batch_cmd.add_argument(
+        "--specs-dir",
+        required=True,
+        type=Path,
+        help="Directory containing task specification JSON files.",
+    )
+    batch_cmd.add_argument(
+        "--output-dir",
+        required=True,
+        type=Path,
+        help="New output directory for generated packages and batch summaries.",
+    )
+    batch_cmd.add_argument(
+        "--reference-dir",
+        required=False,
+        default=None,
+        type=Path,
+        help="Optional directory of existing specs or packages for duplicate checks.",
+    )
+    batch_cmd.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Preview pre-flight checks, analysis, and generation without writing files.",
+    )
+    batch_cmd.add_argument(
+        "--run-harbor",
+        action="store_true",
+        help="Explicitly authorize Harbor NOP/Oracle execution for each task.",
+    )
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
+    if args.command == "batch":
+        return _execute_batch(args)
     if args.command == "quality":
         return _execute_quality(args)
     if args.command == "all":

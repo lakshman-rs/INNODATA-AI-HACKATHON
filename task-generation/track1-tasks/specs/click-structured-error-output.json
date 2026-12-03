@@ -1,0 +1,30 @@
+{
+  "task_id": "click-structured-error-output",
+  "task_name": "Pluggable Error Formatter on Context",
+  "repository_path": "../../../click",
+  "repository_layout": {
+    "source_directory": "src/click",
+    "test_directory": "tests"
+  },
+  "baseline_git_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "feature_description": "Add an optional error_formatter callable on click.Context (and context_settings) so standalone CLI invocations can emit structured JSON or custom error output for ClickException and UsageError while preserving exit codes.",
+  "acceptance_criteria": [
+    "Context accepts an optional error_formatter callable taking (exception, ctx) and returning a string.",
+    "UsageError and ClickException in standalone mode invoke error_formatter and write its output to stderr.",
+    "Existing exit codes (1 for ClickException, 2 for UsageError) and non-standalone exception propagation are preserved.",
+    "Child subcommand contexts inherit error_formatter from parent contexts unless overridden.",
+    "Non-callable error_formatter raises TypeError.",
+    "When error_formatter is omitted or None, Click's default error output is unchanged."
+  ],
+  "feature_pytest_node_ids": [
+    "test_outputs.py::test_context_error_formatter_formats_usage_and_click_exceptions_as_json",
+    "test_outputs.py::test_context_error_formatter_inherits_to_subcommands",
+    "test_outputs.py::test_context_rejects_non_callable_error_formatter",
+    "test_outputs.py::test_non_standalone_mode_still_propagates_exceptions"
+  ],
+  "regression_pytest_node_ids": [
+    "test_outputs.py::test_default_error_output_unchanged_without_error_formatter"
+  ],
+  "reference_solution_location": "../sources/click-structured-error-output/solution/solve.sh",
+  "output_task_package_directory": "../packages/click-structured-error-output"
+}

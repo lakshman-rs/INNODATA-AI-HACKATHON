@@ -1,0 +1,30 @@
+{
+  "task_id": "click-command-aliases",
+  "task_name": "Subcommand Aliases on Group",
+  "repository_path": "../../../click",
+  "repository_layout": {
+    "source_directory": "src/click",
+    "test_directory": "tests"
+  },
+  "baseline_git_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "feature_description": "Add declarative subcommand alias support to click.Group via add_command, @group.command, and @group.group so commands can be invoked by short aliases and display aliases in help output.",
+  "acceptance_criteria": [
+    "Group.add_command(cmd, name=None, aliases=()) registers one or more string aliases for a subcommand.",
+    "@group.command(aliases=...) and @group.group(aliases=...) forward aliases to Group.add_command.",
+    "Invoking a registered alias resolves and executes the canonical subcommand with all arguments and options.",
+    "Group.format_commands displays registered aliases alongside the canonical command name without duplicating rows.",
+    "Invalid alias types, empty aliases, and duplicate or colliding command/alias names raise TypeError or ValueError.",
+    "Groups without aliases preserve existing command registration, resolution, and help output unchanged."
+  ],
+  "feature_pytest_node_ids": [
+    "test_outputs.py::test_group_command_decorator_and_add_command_aliases_invoke_target",
+    "test_outputs.py::test_group_nested_group_aliases_work",
+    "test_outputs.py::test_group_help_displays_aliases_without_duplicate_rows",
+    "test_outputs.py::test_group_rejects_invalid_and_colliding_aliases"
+  ],
+  "regression_pytest_node_ids": [
+    "test_outputs.py::test_group_without_aliases_preserves_help_and_invocation"
+  ],
+  "reference_solution_location": "../sources/click-command-aliases/solution/solve.sh",
+  "output_task_package_directory": "../packages/click-command-aliases"
+}

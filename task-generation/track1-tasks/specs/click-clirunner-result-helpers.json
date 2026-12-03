@@ -1,0 +1,28 @@
+{
+  "task_id": "click-clirunner-result-helpers",
+  "task_name": "ANSI-Clean Output and JSON Parsing on CliRunner Result",
+  "repository_path": "../../../click",
+  "repository_layout": {
+    "source_directory": "src/click",
+    "test_directory": "tests"
+  },
+  "baseline_git_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "feature_description": "Add clean_stdout, clean_stderr, clean_output ANSI-stripped properties and a json() helper method to click.testing.Result without mutating raw output properties.",
+  "acceptance_criteria": [
+    "Result.clean_stdout, Result.clean_stderr, and Result.clean_output strip ANSI escape sequences.",
+    "Original Result.stdout, Result.stderr, and Result.output remain completely unmutated.",
+    "Result.json(**kwargs) parses JSON from stdout and forwards keyword arguments to json.loads.",
+    "Result.json() raises ValueError with a clear message when stdout is empty or invalid JSON.",
+    "Existing CliRunner invocation and Result attributes remain backward-compatible."
+  ],
+  "feature_pytest_node_ids": [
+    "test_outputs.py::test_result_clean_properties_strip_ansi_without_mutating_originals",
+    "test_outputs.py::test_result_json_parses_valid_stdout_and_forwards_kwargs",
+    "test_outputs.py::test_result_json_raises_value_error_on_invalid_or_empty_stdout"
+  ],
+  "regression_pytest_node_ids": [
+    "test_outputs.py::test_clirunner_raw_stdout_and_stderr_unchanged"
+  ],
+  "reference_solution_location": "../sources/click-clirunner-result-helpers/solution/solve.sh",
+  "output_task_package_directory": "../packages/click-clirunner-result-helpers"
+}

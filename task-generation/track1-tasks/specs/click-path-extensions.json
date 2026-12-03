@@ -1,0 +1,30 @@
+{
+  "task_id": "click-path-extensions",
+  "task_name": "Allowed File Extension Validation on Path",
+  "repository_path": "../../../click",
+  "repository_layout": {
+    "source_directory": "src/click",
+    "test_directory": "tests"
+  },
+  "baseline_git_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "feature_description": "Add optional extensions and case_sensitive_extensions parameters to click.Path so file paths can be declaratively validated by suffix across existing files, nonexistent paths, directories, and pathlib.Path.",
+  "acceptance_criteria": [
+    "click.Path(..., extensions=('.json', '.yaml')) accepts matching file suffixes and normalizes extensions without a leading dot.",
+    "Disallowed file extensions fail parameter conversion with BadParameter naming the allowed extensions.",
+    "Works consistently for existing files, nonexistent paths (exists=False), and path_type=pathlib.Path.",
+    "Directories are not rejected by file extension checks when dir_okay=True.",
+    "case_sensitive_extensions=False (default) matches case-insensitively; case_sensitive_extensions=True enforces exact case.",
+    "Existing click.Path behavior is unchanged when extensions is omitted."
+  ],
+  "feature_pytest_node_ids": [
+    "test_outputs.py::test_path_extensions_accepts_matching_files_and_nonexistent_paths",
+    "test_outputs.py::test_path_extensions_rejects_disallowed_suffix",
+    "test_outputs.py::test_path_extensions_handles_directories_and_pathlib_path",
+    "test_outputs.py::test_path_extensions_case_sensitivity_and_validation"
+  ],
+  "regression_pytest_node_ids": [
+    "test_outputs.py::test_path_without_extensions_preserves_existing_behavior"
+  ],
+  "reference_solution_location": "../sources/click-path-extensions/solution/solve.sh",
+  "output_task_package_directory": "../packages/click-path-extensions"
+}
