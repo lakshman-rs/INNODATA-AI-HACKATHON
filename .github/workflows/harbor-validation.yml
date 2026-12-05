@@ -1,0 +1,54 @@
+name: Harbor Validation (Manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      spec_path:
+        description: "Path to task specification JSON"
+        required: true
+        default: "task-generation/config/click-option-groups.json"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  harbor-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository and submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pytest and Harbor 0.25.0
+        run: python -m pip install --upgrade pip pytest "harbor==0.25.0"
+
+      - name: Check tool versions
+        run: |
+          python --version
+          python -m pytest --version
+          harbor --version
+          docker --version
+
+      - name: Run Harbor NOP and Oracle validation
+        env:
+          SPEC_PATH: ${{ inputs.spec_path }}
+        run: |
+          python task-generation/cli.py validate \
+            --spec "$SPEC_PATH" \
+            --output-dir "${{ runner.temp }}/harbor-validate-${{ github.run_id }}" \
+            --run-harbor
+
+      - name: Upload validation artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: harbor-validation-${{ github.run_id }}
+          path: ${{ runner.temp }}/harbor-validate-${{ github.run_id }}
+          if-no-files-found: warn

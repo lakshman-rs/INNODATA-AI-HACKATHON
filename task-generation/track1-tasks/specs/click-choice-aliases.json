@@ -1,0 +1,30 @@
+{
+  "task_id": "click-choice-aliases",
+  "task_name": "Canonical Value Aliases on Choice",
+  "repository_path": "../../../click",
+  "repository_layout": {
+    "source_directory": "src/click",
+    "test_directory": "tests"
+  },
+  "baseline_git_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "feature_description": "Add an optional aliases mapping to click.Choice so alternative input spellings normalize and convert to canonical choice values.",
+  "acceptance_criteria": [
+    "click.Choice(choices, aliases=...) accepts a mapping from alias strings to canonical members of choices.",
+    "Passing an alias converts to and returns the canonical choice value, not the alias string.",
+    "case_sensitive=False matches aliases case-insensitively.",
+    "Help metavar and invalid-choice messages continue displaying canonical choices.",
+    "Invalid aliases (non-mapping, empty key, unknown target, or collision with canonical choices) raise TypeError or ValueError.",
+    "Existing Choice behavior is unchanged when aliases is omitted."
+  ],
+  "feature_pytest_node_ids": [
+    "test_outputs.py::test_choice_aliases_return_canonical_value",
+    "test_outputs.py::test_choice_aliases_respect_case_insensitive_mode",
+    "test_outputs.py::test_choice_aliases_preserve_metavar_and_invalid_message",
+    "test_outputs.py::test_choice_aliases_validate_mapping_and_targets"
+  ],
+  "regression_pytest_node_ids": [
+    "test_outputs.py::test_choice_without_aliases_preserves_existing_behavior"
+  ],
+  "reference_solution_location": "../sources/click-choice-aliases/solution/solve.sh",
+  "output_task_package_directory": "../packages/click-choice-aliases"
+}

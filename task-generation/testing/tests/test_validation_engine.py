@@ -202,3 +202,125 @@ def test_end_to_end_smoke_on_temporary_generated_task(tmp_path):
     assert order_file.read_text(encoding="utf-8").splitlines() == ["nop", "oracle"]
     assert result["json_report"].is_file()
     assert result["markdown_report"].is_file()
+
+
+def test_invalid_spec_or_selectors_skips_baseline_and_harbor(tmp_path):
+    missing_spec = tmp_path / "does-not-exist.json"
+    order_file = tmp_path / "agent-order.txt"
+    runner = [
+        sys.executable,
+        str(_fake_harbor(tmp_path, order_file)),
+        str(order_file),
+    ]
+
+    result = ValidationEngine(
+        harbor_runner=HarborRunner(runner)
+    ).validate(missing_spec, tmp_path / "validation")
+
+    report = result["report"]
+    assert report["final_validation_status"] == "failed"
+    assert report["baseline"] is None
+    assert report["harbor"] == {"nop": None, "oracle": None}
+    assert report["errors"]
+    assert not order_file.exists()
+    assert result["json_report"].is_file()
+    assert result["markdown_report"].is_file()
+
+
+def test_baseline_failure_gates_harbor_execution(tmp_path):
+    spec_path = _sample_task(tmp_path)
+    spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    spec["baseline_git_commit"] = "f" * 40
+    spec_path.write_text(json.dumps(spec, indent=2) + "\n", encoding="utf-8")
+
+    order_file = tmp_path / "agent-order.txt"
+    runner = [
+        sys.executable,
+        str(_fake_harbor(tmp_path, order_file)),
+        str(order_file),
+    ]
+
+    result = ValidationEngine(
+        harbor_runner=HarborRunner(runner)
+    ).validate(spec_path, tmp_path / "validation")
+
+    report = result["report"]
+    assert report["final_validation_status"] == "failed"
+    assert report["baseline"]["status"] == "failed"
+    assert report["harbor"] == {"nop": None, "oracle": None}
+    assert any(err.startswith("Baseline validation:") for err in report["errors"])
+    assert not order_file.exists()
+
+
+def test_nop_timeout_prevents_oracle_execution(tmp_path):
+    spec_path = _sample_task(tmp_path)
+    order_file = tmp_path / "agent-order.txt"
+    slow_script = tmp_path / "slow_harbor.py"
+    slow_script.write_text(
+        textwrap.dedent(
+            """
+            import pathlib
+            import sys
+            import time
+
+            order_file = pathlib.Path(sys.argv[1])
+            args = sys.argv[2:]
+            if args == ["--version"]:
+                print("0.25.0")
+                raise SystemExit(0)
+            agent = args[args.index("-a") + 1]
+            previous = order_file.read_text() if order_file.exists() else ""
+            order_file.write_text(previous + agent + "\\n")
+            time.sleep(3)
+            """
+        ).lstrip(),
+        encoding="utf-8",
+    )
+    runner = HarborRunner(
+        [sys.executable, str(slow_script), str(order_file)],
+        timeout_seconds=1,
+    )
+
+    result = ValidationEngine(harbor_runner=runner).validate(
+        spec_path, tmp_path / "validation"
+    )
+
+    report = result["report"]
+    assert report["final_validation_status"] == "failed"
+    assert report["baseline"]["status"] == "passed"
+    assert report["harbor"] == {"nop": None, "oracle": None}
+    assert order_file.read_text(encoding="utf-8").splitlines() == ["nop"]
+    assert any(
+        "Oracle was not run because the NOP process did not complete." in err
+        for err in report["errors"]
+    )
+
+
+def test_nop_verification_failure_fails_report(tmp_path):
+    spec_path = _sample_task(tmp_path)
+    order_file = tmp_path / "agent-order.txt"
+    bad_nop_script = tmp_path / "bad_nop_harbor.py"
+    base_code = _fake_harbor(tmp_path, order_file).read_text(encoding="utf-8")
+    # Make NOP unexpectedly pass all tests with reward 1.0
+    bad_nop_script.write_text(
+        base_code.replace(
+            'reward = 0.0 if agent == "nop" else 1.0',
+            "reward = 1.0",
+        ).replace(
+            'feature_status = "failed" if agent == "nop" else "passed"',
+            'feature_status = "passed"',
+        ),
+        encoding="utf-8",
+    )
+    runner = HarborRunner(
+        [sys.executable, str(bad_nop_script), str(order_file)]
+    )
+
+    result = ValidationEngine(harbor_runner=runner).validate(
+        spec_path, tmp_path / "validation"
+    )
+
+    report = result["report"]
+    assert report["final_validation_status"] == "failed"
+    assert report["harbor"]["nop"]["status"] == "failed"
+    assert any(err.startswith("Harbor nop:") for err in report["errors"])
