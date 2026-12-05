@@ -1,5 +1,55 @@
 # Innodata Frontier AI Hackathon 2026 — Coding Task Factory
 
+## Track 1: Automated Coding Task Generation and Validation
+
+This feature branch extends the Coding Task Factory with an automated
+batch pipeline for generating, checking, and validating five distinct
+Click feature-development tasks.
+
+### Five Track 1 tasks
+
+| Task | Feature |
+|---|---|
+| click-command-aliases | Aliases for Click Group subcommands |
+| click-choice-aliases | Aliases for Click Choice values |
+| click-structured-error-output | Configurable structured error formatting |
+| click-clirunner-result-helpers | Clean output and JSON helpers for CLI Runner |
+| click-path-extensions | File extension validation for Click paths |
+
+### Batch pipeline capabilities
+
+- Discovers and processes multiple JSON task specifications.
+- Validates task specifications and unique task IDs.
+- Performs quality scoring and duplicate detection.
+- Runs preflight checks before generation.
+- Generates task packages in isolated output directories.
+- Runs baseline validation and optional Harbor execution.
+- Produces JSON and Markdown batch summaries.
+- Protects source repositories and existing output directories.
+- Returns meaningful failure statuses and exit codes.
+
+### Validation evidence
+
+- Factory unit tests: 97 passed.
+- Five Track 1 tasks included in batch validation.
+- Hosted Harbor validation: [Run #47180055808](https://github.com/lakshman-rs/INNODATA-AI-HACKATHON/actions/runs/47180055808).
+- NOP reward: 0.0 for all five tasks.
+- Oracle reward: 1.0 for all five tasks.
+- Harbor exceptions: 0 in the recorded run.
+
+### Track 1 documentation
+
+- [Final Report](docs/TRACK1_FINAL_REPORT.md)
+- [Architecture](docs/TRACK1_ARCHITECTURE.md)
+- [Validation Evidence](docs/TRACK1_VALIDATION_EVIDENCE.md)
+- [Demo Script](docs/TRACK1_DEMO_SCRIPT.md)
+
+The original Coding Task Factory documentation and its earlier five
+generated tasks are retained below.
+
+---
+
+
 This workspace develops feature-oriented coding tasks for Harbor from a pinned
 upstream repository. The task factory is intended to make task specifications,
 repository analysis, package generation, baseline checks, and Harbor
